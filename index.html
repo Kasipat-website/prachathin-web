@@ -1325,10 +1325,43 @@ button:disabled {
 <div class="toast hidden" id="toast"></div>
 
 <script>
+const API_URL = 'https://script.google.com/macros/s/AKfycbz5Kqt89d4E2F3fA_zWe157UQAkSldssiQE0R_kpPBwFTGyQZn5_twj7YOjOUC9J7p4fQ/exec';
+
 let currentUser = null;
 let currentStaff = null;
 let staffComplaintsCache = [];
 let editingTicketId = '';
+
+async function apiGet(action, params = {}) {
+  if (!API_URL || API_URL.indexOf('http') !== 0) {
+    throw new Error('ยังไม่ได้ตั้งค่า API_URL ของ Google Apps Script');
+  }
+  const url = new URL(API_URL);
+  url.searchParams.set('action', action);
+  Object.keys(params).forEach(k => {
+    if (params[k] !== undefined && params[k] !== null) {
+      url.searchParams.set(k, String(params[k]));
+    }
+  });
+
+  const res = await fetch(url.toString(), { method: 'GET' });
+  const text = await res.text();
+  return JSON.parse(text);
+}
+
+async function apiPost(action, data = {}) {
+  if (!API_URL || API_URL.indexOf('http') !== 0) {
+    throw new Error('ยังไม่ได้ตั้งค่า API_URL ของ Google Apps Script');
+  }
+
+  const res = await fetch(API_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify({ action, ...data })
+  });
+  const text = await res.text();
+  return JSON.parse(text);
+}
 
 function showToast(msg) {
   const el = document.getElementById('toast');
@@ -1362,7 +1395,7 @@ function closeLogin() {
   document.getElementById('loginModal').classList.add('hidden');
 }
 
-function citizenLogin() {
+async function citizenLogin() {
   const name = document.getElementById('citizenName').value.trim();
   const phone = document.getElementById('citizenPhone').value.trim();
 
@@ -1373,35 +1406,34 @@ function citizenLogin() {
   btn.disabled = true;
   btn.textContent = 'กำลังเข้าสู่ระบบ...';
 
-  google.script.run
-    .withSuccessHandler(res => {
-      btn.disabled = false;
-      btn.textContent = 'เข้าสู่ระบบ';
-      if (!res || !res.success) {
-        return showToast(res && res.message ? res.message : 'เข้าสู่ระบบไม่สำเร็จ');
-      }
+  try {
+    const res = await apiPost('registerOrUpdateCitizen', { name, phone });
+    btn.disabled = false;
+    btn.textContent = 'เข้าสู่ระบบ';
 
-      currentUser = { name, phone, telegramLinked: Boolean(res.telegramLinked) };
-      closeLogin();
-      document.getElementById('homePage').classList.add('hidden');
-      document.getElementById('dashboardPage').classList.remove('hidden');
+    if (!res || !res.success) {
+      return showToast(res && res.message ? res.message : 'เข้าสู่ระบบไม่สำเร็จ');
+    }
 
-      document.getElementById('headerName').textContent = name;
-      document.getElementById('headerPhone').textContent = phone;
-      document.getElementById('welcomeName').textContent = name;
-      document.getElementById('avatar').textContent = name.charAt(0);
-      document.getElementById('trackPhoneLabel').textContent = phone;
+    currentUser = { name, phone, telegramLinked: Boolean(res.telegramLinked) };
+    closeLogin();
+    document.getElementById('homePage').classList.add('hidden');
+    document.getElementById('dashboardPage').classList.remove('hidden');
 
-      updateTelegramBannerUI(currentUser.telegramLinked);
-      loadCitizenData();
-      loadNewsForCitizen();
-    })
-    .withFailureHandler(err => {
-      btn.disabled = false;
-      btn.textContent = 'เข้าสู่ระบบ';
-      showToast('เกิดข้อผิดพลาด: ' + err.message);
-    })
-    .registerOrUpdateCitizen(name, phone);
+    document.getElementById('headerName').textContent = name;
+    document.getElementById('headerPhone').textContent = phone;
+    document.getElementById('welcomeName').textContent = name;
+    document.getElementById('avatar').textContent = name.charAt(0);
+    document.getElementById('trackPhoneLabel').textContent = phone;
+
+    updateTelegramBannerUI(currentUser.telegramLinked);
+    loadCitizenData();
+    loadNewsForCitizen();
+  } catch (err) {
+    btn.disabled = false;
+    btn.textContent = 'เข้าสู่ระบบ';
+    showToast('เกิดข้อผิดพลาด: ' + err.message);
+  }
 }
 
 function logout() {
@@ -1445,88 +1477,87 @@ function updateTelegramBannerUI(linked) {
   }
 }
 
-function openTelegramConnect() {
+async function openTelegramConnect() {
   if (!currentUser) return;
   showToast('กำลังสร้างลิงก์เชื่อมต่อ Telegram...');
-  google.script.run
-    .withSuccessHandler(res => {
-      if (!res || !res.success) {
-        return showToast(res && res.message ? res.message : 'ไม่สามารถสร้างลิงก์ได้');
-      }
-      if (res.linked) {
-        currentUser.telegramLinked = true;
-        updateTelegramBannerUI(true);
-        return showToast('บัญชีของคุณเชื่อมต่อ Telegram อยู่แล้วครับ');
-      }
-      window.open(res.url, '_blank');
-      showToast('เปิด Telegram แล้วกดปุ่ม Start จากนั้นกลับมากดปุ่มรีเฟรชครับ');
-    })
-    .withFailureHandler(err => showToast(err.message))
-    .getTelegramLinkUrl(currentUser.phone);
+  try {
+    const res = await apiGet('getTelegramLinkUrl', { phone: currentUser.phone });
+    if (!res || !res.success) {
+      return showToast(res && res.message ? res.message : 'ไม่สามารถสร้างลิงก์ได้');
+    }
+    if (res.linked) {
+      currentUser.telegramLinked = true;
+      updateTelegramBannerUI(true);
+      return showToast('บัญชีของคุณเชื่อมต่อ Telegram อยู่แล้วครับ');
+    }
+    window.open(res.url, '_blank');
+    showToast('เปิด Telegram แล้วกดปุ่ม Start จากนั้นกลับมากดปุ่มรีเฟรชครับ');
+  } catch (err) {
+    showToast(err.message);
+  }
 }
 
-function refreshTelegramStatus() {
+async function refreshTelegramStatus() {
   if (!currentUser) return;
-  google.script.run
-    .withSuccessHandler(res => {
-      if (res && res.success) {
-        currentUser.telegramLinked = Boolean(res.linked);
-        updateTelegramBannerUI(currentUser.telegramLinked);
-        showToast(res.linked ? 'ยืนยันการเชื่อมต่อ Telegram สำเร็จ!' : 'ยังไม่พบการเชื่อมต่อ กรุณากด Start ในบอทก่อนครับ');
-      }
-    })
-    .getTelegramLinkUrl(currentUser.phone);
+  try {
+    const res = await apiGet('getTelegramLinkUrl', { phone: currentUser.phone });
+    if (res && res.success) {
+      currentUser.telegramLinked = Boolean(res.linked);
+      updateTelegramBannerUI(currentUser.telegramLinked);
+      showToast(res.linked ? 'ยืนยันการเชื่อมต่อ Telegram สำเร็จ!' : 'ยังไม่พบการเชื่อมต่อ กรุณากด Start ในบอทก่อนครับ');
+    }
+  } catch (err) {
+    showToast(err.message);
+  }
 }
 
 /* ==================== CITIZEN COMPLAINTS & NEWS ==================== */
-function loadCitizenData() {
+async function loadCitizenData() {
   if (!currentUser) return;
   const listEl = document.getElementById('myComplaintsList');
   listEl.innerHTML = '<div class="content-card">กำลังโหลดรายการคำร้อง...</div>';
 
-  google.script.run
-    .withSuccessHandler(res => {
-      if (!res || !res.success) {
-        listEl.innerHTML = '<div class="content-card">ไม่สามารถโหลดข้อมูลได้</div>';
-        return;
-      }
-      const items = res.complaints || [];
-      document.getElementById('totalCount').textContent = items.length;
-      document.getElementById('doneCount').textContent = items.filter(i => i.status === 'เสร็จสิ้น').length;
-      document.getElementById('pendingCount').textContent = items.filter(i => i.status === 'รอตรวจสอบ' || i.status === 'กำลังดำเนินการ').length;
-
-      if (!items.length) {
-        listEl.innerHTML = '<div class="content-card" style="text-align:center;color:var(--muted)">ยังไม่มีประวัติการแจ้งคำร้อง</div>';
-        return;
-      }
-
-      listEl.innerHTML = items.map(item => `
-        <div class="content-card">
-          <div class="ticket-top">
-            <div class="ticket-id-wrap">
-              <span class="ticket-id">${escapeHtml(item.ticketId)}</span>
-              <button type="button" class="copy-id-btn" onclick="copyTicketId('${escapeHtml(item.ticketId)}')">
-                <i class="fa-regular fa-copy"></i> คัดลอก
-              </button>
-            </div>
-            ${getStatusBadge(item.status)}
-          </div>
-          <div class="ticket-title">${escapeHtml(item.subject)}</div>
-          <div class="ticket-meta">
-            ประเภท: ${escapeHtml(item.category)} &bull; สถานที่: ${escapeHtml(item.location)}<br>
-            วันที่แจ้ง: ${escapeHtml(item.date)}
-          </div>
-          ${item.note ? `<div class="staff-note-box"><strong>ข้อความจากเจ้าหน้าที่:</strong> ${escapeHtml(item.note)}</div>` : ''}
-        </div>
-      `).join('');
-    })
-    .withFailureHandler(() => {
+  try {
+    const res = await apiGet('getMyComplaints', { phone: currentUser.phone });
+    if (!res || !res.success) {
       listEl.innerHTML = '<div class="content-card">ไม่สามารถโหลดข้อมูลได้</div>';
-    })
-    .getMyComplaints(currentUser.phone);
+      return;
+    }
+    const items = res.complaints || [];
+    document.getElementById('totalCount').textContent = items.length;
+    document.getElementById('doneCount').textContent = items.filter(i => i.status === 'เสร็จสิ้น').length;
+    document.getElementById('pendingCount').textContent = items.filter(i => i.status === 'รอตรวจสอบ' || i.status === 'กำลังดำเนินการ').length;
+
+    if (!items.length) {
+      listEl.innerHTML = '<div class="content-card" style="text-align:center;color:var(--muted)">ยังไม่มีประวัติการแจ้งคำร้อง</div>';
+      return;
+    }
+
+    listEl.innerHTML = items.map(item => `
+      <div class="content-card">
+        <div class="ticket-top">
+          <div class="ticket-id-wrap">
+            <span class="ticket-id">${escapeHtml(item.ticketId)}</span>
+            <button type="button" class="copy-id-btn" onclick="copyTicketId('${escapeHtml(item.ticketId)}')">
+              <i class="fa-regular fa-copy"></i> คัดลอก
+            </button>
+          </div>
+          ${getStatusBadge(item.status)}
+        </div>
+        <div class="ticket-title">${escapeHtml(item.subject)}</div>
+        <div class="ticket-meta">
+          ประเภท: ${escapeHtml(item.category)} &bull; สถานที่: ${escapeHtml(item.location)}<br>
+          วันที่แจ้ง: ${escapeHtml(item.date)}
+        </div>
+        ${item.note ? `<div class="staff-note-box"><strong>ข้อความจากเจ้าหน้าที่:</strong> ${escapeHtml(item.note)}</div>` : ''}
+      </div>
+    `).join('');
+  } catch (err) {
+    listEl.innerHTML = '<div class="content-card">ไม่สามารถโหลดข้อมูลได้</div>';
+  }
 }
 
-function submitNewComplaint() {
+async function submitNewComplaint() {
   if (!currentUser) return;
   const subject = document.getElementById('compSubject').value.trim();
   const category = document.getElementById('compCategory').value;
@@ -1541,56 +1572,58 @@ function submitNewComplaint() {
   btn.disabled = true;
   btn.textContent = 'กำลังส่งคำร้อง...';
 
-  google.script.run
-    .withSuccessHandler(res => {
-      btn.disabled = false;
-      btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> ส่งคำร้องเข้าระบบ';
-      if (!res || !res.success) {
-        return showToast(res && res.message ? res.message : 'ส่งคำร้องไม่สำเร็จ');
+  try {
+    const res = await apiPost('submitComplaint', {
+      payload: {
+        name: currentUser.name,
+        phone: currentUser.phone,
+        subject,
+        category,
+        location,
+        description
       }
-      document.getElementById('compSubject').value = '';
-      document.getElementById('compLocation').value = '';
-      document.getElementById('compDescription').value = '';
-      showToast('ส่งคำร้องสำเร็จ! เลขรับเรื่อง ' + res.ticketId);
-      showPage('tracking');
-    })
-    .withFailureHandler(err => {
-      btn.disabled = false;
-      btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> ส่งคำร้องเข้าระบบ';
-      showToast('ผิดพลาด: ' + err.message);
-    })
-    .submitComplaint({
-      name: currentUser.name,
-      phone: currentUser.phone,
-      subject,
-      category,
-      location,
-      description
     });
+    btn.disabled = false;
+    btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> ส่งคำร้องเข้าระบบ';
+
+    if (!res || !res.success) {
+      return showToast(res && res.message ? res.message : 'ส่งคำร้องไม่สำเร็จ');
+    }
+    document.getElementById('compSubject').value = '';
+    document.getElementById('compLocation').value = '';
+    document.getElementById('compDescription').value = '';
+    showToast('ส่งคำร้องสำเร็จ! เลขรับเรื่อง ' + res.ticketId);
+    showPage('tracking');
+  } catch (err) {
+    btn.disabled = false;
+    btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> ส่งคำร้องเข้าระบบ';
+    showToast('ผิดพลาด: ' + err.message);
+  }
 }
 
-function loadNewsForCitizen() {
+async function loadNewsForCitizen() {
   const box = document.getElementById('citizenNewsList');
   box.innerHTML = '<div class="content-card">กำลังโหลดข่าวประชาสัมพันธ์...</div>';
 
-  google.script.run
-    .withSuccessHandler(res => {
-      const list = (res && res.news) || [];
-      if (!list.length) {
-        box.innerHTML = '<div class="content-card" style="text-align:center;color:var(--muted)">ยังไม่มีข่าวประชาสัมพันธ์ในขณะนี้</div>';
-        return;
-      }
-      box.innerHTML = list.map(n => `
-        <div class="content-card">
-          <div style="font-size:11px;color:var(--muted);margin-bottom:6px">
-            <i class="fa-regular fa-calendar"></i> ${escapeHtml(n.date)} &bull; โดย ${escapeHtml(n.author)}
-          </div>
-          <h3>${escapeHtml(n.title)}</h3>
-          <p style="font-size:13px;line-height:1.85;color:var(--text);white-space:pre-line">${escapeHtml(n.content)}</p>
+  try {
+    const res = await apiGet('getNews');
+    const list = (res && res.news) || [];
+    if (!list.length) {
+      box.innerHTML = '<div class="content-card" style="text-align:center;color:var(--muted)">ยังไม่มีข่าวประชาสัมพันธ์ในขณะนี้</div>';
+      return;
+    }
+    box.innerHTML = list.map(n => `
+      <div class="content-card">
+        <div style="font-size:11px;color:var(--muted);margin-bottom:6px">
+          <i class="fa-regular fa-calendar"></i> ${escapeHtml(n.date)} &bull; โดย ${escapeHtml(n.author)}
         </div>
-      `).join('');
-    })
-    .getNews();
+        <h3>${escapeHtml(n.title)}</h3>
+        <p style="font-size:13px;line-height:1.85;color:var(--text);white-space:pre-line">${escapeHtml(n.content)}</p>
+      </div>
+    `).join('');
+  } catch (err) {
+    box.innerHTML = '<div class="content-card">ไม่สามารถโหลดข่าวประชาสัมพันธ์ได้</div>';
+  }
 }
 
 /* ==================== STAFF / ADMIN PORTAL ==================== */
@@ -1602,7 +1635,7 @@ function closeStaffLogin() {
   document.getElementById('staffLoginModal').classList.add('hidden');
 }
 
-function handleStaffLogin() {
+async function handleStaffLogin() {
   const username = document.getElementById('staffUsername').value.trim();
   const password = document.getElementById('staffPassword').value;
 
@@ -1612,30 +1645,29 @@ function handleStaffLogin() {
   btn.disabled = true;
   btn.textContent = 'กำลังตรวจสอบ...';
 
-  google.script.run
-    .withSuccessHandler(res => {
-      btn.disabled = false;
-      btn.textContent = 'เข้าสู่ระบบ';
-      if (!res || !res.success) {
-        return showToast(res && res.message ? res.message : 'เข้าสู่ระบบไม่สำเร็จ');
-      }
-      currentStaff = res.staff;
-      closeStaffLogin();
-      document.getElementById('homePage').classList.add('hidden');
-      document.getElementById('staffPortalPage').classList.remove('hidden');
+  try {
+    const res = await apiPost('loginStaff', { username, password });
+    btn.disabled = false;
+    btn.textContent = 'เข้าสู่ระบบ';
 
-      document.getElementById('staffHeaderName').textContent = currentStaff.username;
-      document.getElementById('staffHeaderRole').textContent = currentStaff.role;
-      document.getElementById('staffRoleBadge').textContent = currentStaff.role + ' PORTAL';
+    if (!res || !res.success) {
+      return showToast(res && res.message ? res.message : 'เข้าสู่ระบบไม่สำเร็จ');
+    }
+    currentStaff = res.staff;
+    closeStaffLogin();
+    document.getElementById('homePage').classList.add('hidden');
+    document.getElementById('staffPortalPage').classList.remove('hidden');
 
-      loadStaffComplaints();
-    })
-    .withFailureHandler(err => {
-      btn.disabled = false;
-      btn.textContent = 'เข้าสู่ระบบ';
-      showToast('เกิดข้อผิดพลาด: ' + err.message);
-    })
-    .loginStaff(username, password);
+    document.getElementById('staffHeaderName').textContent = currentStaff.username;
+    document.getElementById('staffHeaderRole').textContent = currentStaff.role;
+    document.getElementById('staffRoleBadge').textContent = currentStaff.role + ' PORTAL';
+
+    loadStaffComplaints();
+  } catch (err) {
+    btn.disabled = false;
+    btn.textContent = 'เข้าสู่ระบบ';
+    showToast('เกิดข้อผิดพลาด: ' + err.message);
+  }
 }
 
 function staffLogout() {
@@ -1651,21 +1683,22 @@ function showStaffPage(pageId, btnEl) {
   if (btnEl) btnEl.classList.add('active');
 }
 
-function loadStaffComplaints() {
+async function loadStaffComplaints() {
   if (!currentStaff) return;
   const container = document.getElementById('staffComplaintsList');
   container.innerHTML = '<div class="content-card">กำลังโหลดรายการคำร้องทั้งหมด...</div>';
 
-  google.script.run
-    .withSuccessHandler(res => {
-      if (!res || !res.success) {
-        container.innerHTML = '<div class="content-card">โหลดข้อมูลไม่สำเร็จ</div>';
-        return;
-      }
-      staffComplaintsCache = res.complaints || [];
-      renderStaffComplaints();
-    })
-    .getAllComplaintsForStaff(currentStaff.username);
+  try {
+    const res = await apiGet('getAllComplaintsForStaff', { username: currentStaff.username });
+    if (!res || !res.success) {
+      container.innerHTML = '<div class="content-card">โหลดข้อมูลไม่สำเร็จ</div>';
+      return;
+    }
+    staffComplaintsCache = res.complaints || [];
+    renderStaffComplaints();
+  } catch (err) {
+    container.innerHTML = '<div class="content-card">โหลดข้อมูลไม่สำเร็จ</div>';
+  }
 }
 
 function renderStaffComplaints() {
@@ -1731,7 +1764,7 @@ function closeUpdateModal() {
   editingTicketId = '';
 }
 
-function saveComplaintStatus() {
+async function saveComplaintStatus() {
   if (!editingTicketId || !currentStaff) return;
   const status = document.getElementById('updateStatusSelect').value;
   const note = document.getElementById('updateNoteInput').value.trim();
@@ -1740,31 +1773,32 @@ function saveComplaintStatus() {
   btn.disabled = true;
   btn.textContent = 'กำลังบันทึก...';
 
-  google.script.run
-    .withSuccessHandler(res => {
-      btn.disabled = false;
-      btn.textContent = 'บันทึกการอัปเดต';
-      if (!res || !res.success) {
-        return showToast(res && res.message ? res.message : 'อัปเดตไม่สำเร็จ');
+  try {
+    const res = await apiPost('updateComplaintStatus', {
+      payload: {
+        ticketId: editingTicketId,
+        status,
+        note,
+        actor: currentStaff.username
       }
-      closeUpdateModal();
-      showToast(res.message);
-      loadStaffComplaints();
-    })
-    .withFailureHandler(err => {
-      btn.disabled = false;
-      btn.textContent = 'บันทึกการอัปเดต';
-      showToast('ผิดพลาด: ' + err.message);
-    })
-    .updateComplaintStatus({
-      ticketId: editingTicketId,
-      status,
-      note,
-      actor: currentStaff.username
     });
+    btn.disabled = false;
+    btn.textContent = 'บันทึกการอัปเดต';
+
+    if (!res || !res.success) {
+      return showToast(res && res.message ? res.message : 'อัปเดตไม่สำเร็จ');
+    }
+    closeUpdateModal();
+    showToast(res.message);
+    loadStaffComplaints();
+  } catch (err) {
+    btn.disabled = false;
+    btn.textContent = 'บันทึกการอัปเดต';
+    showToast('ผิดพลาด: ' + err.message);
+  }
 }
 
-function publishNews() {
+async function publishNews() {
   if (!currentStaff) return;
   const title = document.getElementById('newsTitleInput').value.trim();
   const content = document.getElementById('newsContentInput').value.trim();
@@ -1775,27 +1809,28 @@ function publishNews() {
   btn.disabled = true;
   btn.textContent = 'กำลังเผยแพร่...';
 
-  google.script.run
-    .withSuccessHandler(res => {
-      btn.disabled = false;
-      btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> เผยแพร่ข่าวทันที';
-      if (!res || !res.success) {
-        return showToast(res && res.message ? res.message : 'เผยแพร่ข่าวไม่สำเร็จ');
+  try {
+    const res = await apiPost('createNews', {
+      payload: {
+        title,
+        content,
+        author: currentStaff.username
       }
-      document.getElementById('newsTitleInput').value = '';
-      document.getElementById('newsContentInput').value = '';
-      showToast(res.message);
-    })
-    .withFailureHandler(err => {
-      btn.disabled = false;
-      btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> เผยแพร่ข่าวทันที';
-      showToast('ผิดพลาด: ' + err.message);
-    })
-    .createNews({
-      title,
-      content,
-      author: currentStaff.username
     });
+    btn.disabled = false;
+    btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> เผยแพร่ข่าวทันที';
+
+    if (!res || !res.success) {
+      return showToast(res && res.message ? res.message : 'เผยแพร่ข่าวไม่สำเร็จ');
+    }
+    document.getElementById('newsTitleInput').value = '';
+    document.getElementById('newsContentInput').value = '';
+    showToast(res.message);
+  } catch (err) {
+    btn.disabled = false;
+    btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> เผยแพร่ข่าวทันที';
+    showToast('ผิดพลาด: ' + err.message);
+  }
 }
 
 function copyTicketId(ticketId) {
