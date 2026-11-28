@@ -1,0 +1,1862 @@
+Index.html
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ประชาถิ่น | PRACHATHIN</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+<style>
+:root {
+  --primary:#1769AA;
+  --primary-dark:#123F68;
+  --accent:#4CA4DF;
+  --bg:#F4F8FC;
+  --white:#FFFFFF;
+  --text:#24364B;
+  --muted:#7B8C9F;
+  --border:#E3ECF5;
+  --success:#1E9E74;
+  --warning:#D98A2B;
+  --danger:#D9535F;
+  --shadow:0 8px 30px rgba(23,65,110,.06);
+}
+
+* {
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+body {
+  font-family:'Noto Sans Thai',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  -webkit-tap-highlight-color:transparent;
+}
+
+button,input,textarea,select {
+  font-family:inherit;
+}
+
+button {
+  cursor:pointer;
+  border:0;
+  transition:.2s ease;
+}
+
+button:disabled {
+  opacity:.6;
+  cursor:not-allowed;
+}
+
+.hidden {
+  display:none !important;
+}
+
+/* BRAND */
+.brand {
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.brand-icon {
+  width:44px;
+  height:44px;
+  display:grid;
+  place-items:center;
+  color:white;
+  font-size:18px;
+  border-radius:14px;
+  background:linear-gradient(140deg,#4CA4DF,#123F68);
+  flex-shrink:0;
+}
+
+.brand-name {
+  color:var(--primary-dark);
+  font-size:20px;
+  font-weight:800;
+  line-height:1.1;
+}
+
+.brand-sub {
+  color:#8296A9;
+  font-size:9px;
+  letter-spacing:1.8px;
+  margin-top:2px;
+}
+
+/* HOME */
+#homePage {
+  min-height:100vh;
+  background:white;
+  display:flex;
+  flex-direction:column;
+}
+
+.topbar {
+  height:76px;
+  padding:0 6%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  border-bottom:1px solid var(--border);
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(8px);
+  position:sticky;
+  top:0;
+  z-index:20;
+}
+
+.staff-link {
+  background:#F7FAFD;
+  color:var(--primary-dark);
+  border:1px solid var(--border);
+  border-radius:30px;
+  padding:10px 18px;
+  font-size:12px;
+  font-weight:600;
+}
+
+.staff-link:hover {
+  background:#EAF4FC;
+  border-color:#BBD9F2;
+}
+
+.hero {
+  flex:1;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:50px 20px;
+  background:
+    radial-gradient(circle at 15% 25%,#DDEEFF,transparent 40%),
+    radial-gradient(circle at 88% 78%,#DCECFB,transparent 42%),
+    #F6FAFE;
+}
+
+.hero-content {
+  max-width:680px;
+}
+
+.eyebrow {
+  display:inline-block;
+  padding:8px 18px;
+  border:1px solid #D6E6F4;
+  background:white;
+  border-radius:30px;
+  color:var(--primary);
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:1.2px;
+  margin-bottom:24px;
+}
+
+.hero-symbol {
+  width:84px;
+  height:84px;
+  background:white;
+  border-radius:26px;
+  margin:auto;
+  display:grid;
+  place-items:center;
+  color:var(--primary-dark);
+  font-size:34px;
+  box-shadow:var(--shadow);
+}
+
+.hero h1 {
+  color:var(--primary-dark);
+  font-size:38px;
+  font-weight:800;
+  margin:22px 0 12px;
+}
+
+.hero p {
+  font-size:14px;
+  line-height:2;
+  color:var(--muted);
+}
+
+.primary-btn {
+  padding:16px 34px;
+  border-radius:14px;
+  background:linear-gradient(120deg,#2F89C9,#143F68);
+  color:white;
+  font-weight:700;
+  font-size:14px;
+  margin-top:26px;
+  box-shadow:0 10px 25px rgba(23,105,170,.24);
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+}
+
+.primary-btn:hover {
+  transform:translateY(-2px);
+}
+
+.home-footer {
+  text-align:center;
+  padding:24px;
+  color:var(--muted);
+  font-size:11px;
+  border-top:1px solid var(--border);
+  background:white;
+}
+
+/* MODAL */
+.modal {
+  position:fixed;
+  inset:0;
+  background:rgba(16,43,70,.62);
+  backdrop-filter:blur(4px);
+  z-index:100;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:18px;
+}
+
+.modal-card {
+  background:white;
+  width:100%;
+  max-width:420px;
+  padding:32px 28px;
+  border-radius:24px;
+  box-shadow:0 24px 70px rgba(0,0,0,.18);
+  max-height:92vh;
+  overflow-y:auto;
+}
+
+.modal-card h2 {
+  color:var(--primary-dark);
+  margin:16px 0 6px;
+  font-size:22px;
+  font-weight:800;
+}
+
+.modal-card p {
+  color:var(--muted);
+  font-size:12px;
+  margin-bottom:20px;
+}
+
+.field-label {
+  display:block;
+  font-size:12px;
+  font-weight:600;
+  margin:14px 0 7px;
+  color:var(--text);
+}
+
+.text-input {
+  width:100%;
+  padding:13px 14px;
+  border:1px solid var(--border);
+  border-radius:11px;
+  outline:none;
+  font-size:13px;
+  background:#FAFBFD;
+}
+
+.text-input:focus {
+  border-color:var(--accent);
+  background:white;
+}
+
+.modal-actions {
+  display:flex;
+  gap:10px;
+  margin-top:22px;
+}
+
+.modal-actions button {
+  flex:1;
+  padding:13px;
+  border-radius:11px;
+  font-weight:700;
+  font-size:13px;
+}
+
+.cancel-btn {
+  background:#EFF3F8;
+  color:#526477;
+}
+
+.login-btn {
+  background:var(--primary-dark);
+  color:white;
+}
+
+/* PORTAL SHELL */
+.portal-wrap {
+  min-height:100vh;
+}
+
+.header {
+  height:70px;
+  background:white;
+  border-bottom:1px solid var(--border);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 24px;
+  position:sticky;
+  top:0;
+  z-index:30;
+}
+
+.header-right {
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.avatar {
+  width:38px;
+  height:38px;
+  display:grid;
+  place-items:center;
+  background:#E5F2FC;
+  color:var(--primary);
+  border-radius:50%;
+  font-weight:800;
+  font-size:14px;
+}
+
+.user-info {
+  font-size:12px;
+  text-align:right;
+}
+
+.user-info span {
+  font-weight:700;
+  color:var(--primary-dark);
+}
+
+.user-info small {
+  display:block;
+  color:var(--muted);
+  font-size:11px;
+}
+
+.layout {
+  display:flex;
+  min-height:calc(100vh - 70px);
+}
+
+/* SIDEBAR */
+.sidebar {
+  width:248px;
+  flex-shrink:0;
+  background:white;
+  border-right:1px solid var(--border);
+  padding:22px 14px;
+}
+
+.menu-title {
+  font-size:10px;
+  color:#9BA8B6;
+  font-weight:700;
+  letter-spacing:1px;
+  padding:12px 12px 6px;
+}
+
+.menu-item {
+  width:100%;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:12px 14px;
+  background:transparent;
+  color:#607387;
+  border-radius:11px;
+  text-align:left;
+  font-size:13px;
+  font-weight:500;
+  margin:3px 0;
+}
+
+.menu-item i {
+  width:18px;
+  text-align:center;
+  font-size:15px;
+}
+
+.menu-item:hover,
+.menu-item.active {
+  background:#EAF4FC;
+  color:var(--primary);
+  font-weight:700;
+}
+
+.logout {
+  margin-top:20px;
+  color:var(--danger);
+}
+
+.logout:hover {
+  background:#FDEEEF;
+  color:var(--danger);
+}
+
+/* MAIN */
+.main {
+  flex:1;
+  min-width:0;
+  padding:30px;
+  max-width:1100px;
+}
+
+.page {
+  display:none;
+}
+
+.page.active {
+  display:block;
+}
+
+.page-heading {
+  margin-bottom:22px;
+}
+
+.page-heading h2 {
+  font-size:22px;
+  color:var(--primary-dark);
+  font-weight:800;
+}
+
+.page-heading p {
+  color:var(--muted);
+  font-size:12px;
+  margin-top:4px;
+}
+
+/* WELCOME + TELEGRAM BANNER */
+.welcome-card {
+  background:linear-gradient(120deg,#1769AA,#123B63);
+  border-radius:20px;
+  padding:28px;
+  color:white;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  box-shadow:var(--shadow);
+}
+
+.welcome-card h2 {
+  font-size:21px;
+  margin-bottom:6px;
+}
+
+.welcome-card p {
+  color:#D5E9F8;
+  font-size:12px;
+  line-height:1.8;
+}
+
+.welcome-icon {
+  font-size:56px;
+  opacity:.24;
+}
+
+.tg-banner {
+  margin-top:18px;
+  background:white;
+  border:1px solid #D3E6F7;
+  border-radius:16px;
+  padding:18px 20px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+  flex-wrap:wrap;
+  box-shadow:var(--shadow);
+}
+
+.tg-left {
+  display:flex;
+  align-items:center;
+  gap:14px;
+}
+
+.tg-icon {
+  width:46px;
+  height:46px;
+  border-radius:14px;
+  background:#E6F4FD;
+  color:#1D88D8;
+  display:grid;
+  place-items:center;
+  font-size:22px;
+  flex-shrink:0;
+}
+
+.tg-info h4 {
+  font-size:14px;
+  color:var(--primary-dark);
+  font-weight:700;
+}
+
+.tg-info p {
+  font-size:12px;
+  color:var(--muted);
+  margin-top:2px;
+}
+
+.tg-actions {
+  display:flex;
+  gap:8px;
+  align-items:center;
+}
+
+.tg-btn {
+  padding:10px 16px;
+  border-radius:10px;
+  background:#229ED9;
+  color:white;
+  font-size:12px;
+  font-weight:700;
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  text-decoration:none;
+}
+
+.tg-btn.linked {
+  background:#E8F7F1;
+  color:var(--success);
+}
+
+.ghost-btn {
+  padding:10px 13px;
+  border-radius:10px;
+  background:#F2F6FA;
+  color:var(--text);
+  font-size:12px;
+  font-weight:600;
+}
+
+/* STATS */
+.stats-grid {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:16px;
+  margin:22px 0;
+}
+
+.stat-card {
+  background:white;
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:20px;
+  box-shadow:var(--shadow);
+}
+
+.stat-icon {
+  width:40px;
+  height:40px;
+  display:grid;
+  place-items:center;
+  background:#EAF4FC;
+  color:var(--primary);
+  border-radius:12px;
+  font-size:16px;
+  margin-bottom:14px;
+}
+
+.stat-card strong {
+  font-size:26px;
+  color:var(--primary-dark);
+}
+
+.stat-card p {
+  color:var(--muted);
+  font-size:12px;
+  margin-top:4px;
+}
+
+/* SERVICES & CARDS */
+.section-title {
+  font-size:15px;
+  font-weight:700;
+  color:var(--primary-dark);
+  margin:24px 0 14px;
+}
+
+.services-grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:15px;
+}
+
+.service-card {
+  background:white;
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:20px;
+  text-align:left;
+  box-shadow:var(--shadow);
+}
+
+.service-card:hover {
+  transform:translateY(-2px);
+  border-color:#A9D3F0;
+}
+
+.service-icon {
+  width:44px;
+  height:44px;
+  border-radius:12px;
+  background:#EAF4FC;
+  color:var(--primary);
+  display:grid;
+  place-items:center;
+  font-size:18px;
+  margin-bottom:12px;
+}
+
+.service-card h3 {
+  color:var(--primary-dark);
+  font-size:14px;
+  margin-bottom:5px;
+}
+
+.service-card p {
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.7;
+}
+
+.content-card {
+  background:white;
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:22px;
+  margin-bottom:16px;
+  box-shadow:var(--shadow);
+}
+
+.content-card h3 {
+  font-size:15px;
+  color:var(--primary-dark);
+  margin-bottom:14px;
+}
+
+.form-group {
+  margin-bottom:16px;
+}
+
+.form-group label {
+  display:block;
+  font-size:12px;
+  font-weight:600;
+  margin-bottom:7px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width:100%;
+  padding:12px 13px;
+  border:1px solid var(--border);
+  border-radius:10px;
+  outline:none;
+  font-size:13px;
+  background:white;
+}
+
+.form-group textarea {
+  resize:vertical;
+  min-height:110px;
+}
+
+.submit-btn {
+  padding:13px 24px;
+  background:var(--primary);
+  color:white;
+  border-radius:10px;
+  font-size:13px;
+  font-weight:700;
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+}
+
+/* TICKET & NEWS ITEMS */
+.ticket-item {
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:16px;
+  margin-bottom:12px;
+  background:#FCFEFF;
+}
+
+.ticket-top {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin-bottom:8px;
+  flex-wrap:wrap;
+}
+
+.ticket-id {
+  font-weight:800;
+  font-size:13px;
+  color:var(--primary);
+}
+
+.badge {
+  padding:5px 11px;
+  border-radius:20px;
+  font-size:11px;
+  font-weight:700;
+}
+
+.badge-wait { background:#FFF4E5; color:#C97A1E; }
+.badge-work { background:#E6F3FE; color:#1769AA; }
+.badge-done { background:#E7F7F0; color:#1B8A63; }
+.badge-reject { background:#FDECEC; color:#C43E49; }
+
+.ticket-title {
+  font-size:14px;
+  font-weight:700;
+  color:var(--primary-dark);
+  margin-bottom:4px;
+}
+
+.ticket-meta {
+  font-size:12px;
+  color:var(--muted);
+  line-height:1.7;
+}
+
+.staff-note-box {
+  margin-top:10px;
+  padding:10px 12px;
+  border-radius:10px;
+  background:#EFF6FC;
+  font-size:12px;
+  color:var(--primary-dark);
+}
+
+/* TOAST */
+.toast {
+  position:fixed;
+  bottom:22px;
+  left:50%;
+  transform:translateX(-50%);
+  background:#143B63;
+  color:white;
+  padding:12px 20px;
+  border-radius:30px;
+  font-size:13px;
+  font-weight:600;
+  box-shadow:0 12px 30px rgba(0,0,0,.22);
+  z-index:200;
+  max-width:90vw;
+  text-align:center;
+}
+
+@media(max-width:680px) {
+  .topbar { padding:0 16px; height:68px; }
+  .hero h1 { font-size:28px; }
+  .header { padding:0 14px; }
+  .user-info { display:none; }
+  .layout { display:block; }
+  .sidebar {
+    width:100%;
+    display:flex;
+    overflow-x:auto;
+    padding:8px 10px;
+    border-right:0;
+    border-bottom:1px solid var(--border);
+    gap:6px;
+  }
+  .menu-title { display:none; }
+  .menu-item {
+    width:auto;
+    flex-shrink:0;
+    white-space:nowrap;
+    margin:0;
+    padding:10px 13px;
+    font-size:12px;
+  }
+  .logout { margin-top:0; }
+  .main { padding:18px 14px; }
+  .stats-grid { gap:10px; }
+  .stat-card { padding:14px; }
+  .stat-card strong { font-size:21px; }
+  .services-grid { grid-template-columns:1fr; }
+}
+
+/* COPY BUTTON & ADMIN SUMMARY CARDS & ABOUT EXTRA GRID */
+.ticket-id-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.copy-id-btn {
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: #EAF4FC;
+  color: var(--primary);
+  font-size: 11px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.copy-id-btn:hover {
+  background: #D6EBFA;
+}
+
+.admin-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.admin-stat-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 14px 16px;
+  text-align: left;
+  box-shadow: var(--shadow);
+}
+
+.admin-stat-card:hover,
+.admin-stat-card.active {
+  border-color: var(--primary);
+  background: #F4FAFF;
+}
+
+.admin-stat-card strong {
+  display: block;
+  font-size: 22px;
+  color: var(--primary-dark);
+  line-height: 1.2;
+}
+
+.admin-stat-card span {
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.about-list {
+  list-style: none;
+  font-size: 13px;
+  line-height: 2;
+  color: var(--muted);
+}
+
+.about-list strong {
+  color: var(--primary-dark);
+}
+
+@media (max-width: 820px) {
+  .admin-stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .about-grid {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- ==================== 1. HOME PAGE ==================== -->
+<section id="homePage">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-icon"><i class="fa-solid fa-house"></i></div>
+      <div>
+        <div class="brand-name">ประชาถิ่น</div>
+        <div class="brand-sub">PRACHATHIN DIGITAL SERVICE</div>
+      </div>
+    </div>
+
+    <button class="staff-link" onclick="openStaffLogin()">
+      สำหรับบุคลากร ↗
+    </button>
+  </header>
+
+  <section class="hero">
+    <div class="hero-content">
+      <div class="eyebrow">DIGITAL COMMUNITY SERVICE PLATFORM</div>
+      <div class="hero-symbol"><i class="fa-solid fa-landmark"></i></div>
+      <h1>บริการชุมชน ใกล้ตัวคุณ</h1>
+      <p>
+        พื้นที่กลางสำหรับรับฟังเสียงประชาชน<br>
+        แจ้งปัญหา ติดตามเรื่อง และเข้าถึงบริการท้องถิ่น<br>
+        ได้สะดวก รวดเร็ว และโปร่งใส
+      </p>
+      <button class="primary-btn" onclick="openLogin()">
+        เข้าสู่ระบบสำหรับประชาชน <i class="fa-solid fa-arrow-right"></i>
+      </button>
+      <div style="font-size:11px;color:#8295A8;margin-top:14px">
+        ใช้งานง่าย ไม่ซับซ้อน เพื่อทุกคนในชุมชน
+      </div>
+    </div>
+  </section>
+
+  <footer class="home-footer">
+    PRACHATHIN DIGITAL COMMUNITY SERVICE &bull; ระบบบริการประชาชนและจัดการปัญหาชุมชนอัจฉริยะ
+  </footer>
+</section>
+
+<!-- ==================== CITIZEN LOGIN MODAL ==================== -->
+<div class="modal hidden" id="loginModal">
+  <div class="modal-card">
+    <div class="brand">
+      <div class="brand-icon"><i class="fa-solid fa-house"></i></div>
+      <div>
+        <div class="brand-name">ประชาถิ่น</div>
+        <div class="brand-sub">CITIZEN LOGIN</div>
+      </div>
+    </div>
+    <h2>ยินดีต้อนรับ</h2>
+    <p>กรอกชื่อและเบอร์โทรศัพท์เพื่อเข้าใช้งานบริการประชาชน</p>
+
+    <label class="field-label">ชื่อที่ต้องการใช้ในระบบ</label>
+    <input class="text-input" id="citizenName" type="text" placeholder="เช่น สมชาย ใจดี" maxlength="60">
+
+    <label class="field-label">เบอร์โทรศัพท์ 10 หลัก</label>
+    <input class="text-input" id="citizenPhone" type="tel" placeholder="เช่น 0812345678" maxlength="10" inputmode="numeric">
+
+    <div class="modal-actions">
+      <button class="cancel-btn" onclick="closeLogin()">ยกเลิก</button>
+      <button class="login-btn" id="citizenLoginBtn" onclick="citizenLogin()">เข้าสู่ระบบ</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== STAFF LOGIN MODAL ==================== -->
+<div class="modal hidden" id="staffLoginModal">
+  <div class="modal-card">
+    <div class="brand">
+      <div class="brand-icon"><i class="fa-solid fa-shield-halved"></i></div>
+      <div>
+        <div class="brand-name">ประชาถิ่น</div>
+        <div class="brand-sub">STAFF &amp; ADMIN PORTAL</div>
+      </div>
+    </div>
+    <h2>เข้าสู่ระบบบุคลากร</h2>
+    <p>สำหรับเจ้าหน้าที่และผู้ดูแลระบบจัดการคำร้องและข่าวสาร</p>
+
+    <label class="field-label">ชื่อผู้ใช้งาน (Username)</label>
+    <input class="text-input" id="staffUsername" type="text" placeholder="กรอกชื่อผู้ใช้งาน">
+
+    <label class="field-label">รหัสผ่าน (Password)</label>
+    <input class="text-input" id="staffPassword" type="password" placeholder="กรอกรหัสผ่าน">
+
+    <div class="modal-actions">
+      <button class="cancel-btn" onclick="closeStaffLogin()">ยกเลิก</button>
+      <button class="login-btn" id="staffLoginBtn" onclick="handleStaffLogin()">เข้าสู่ระบบ</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== 2. CITIZEN DASHBOARD ==================== -->
+<section id="dashboardPage" class="portal-wrap hidden">
+  <header class="header">
+    <div class="brand">
+      <div class="brand-icon"><i class="fa-solid fa-house"></i></div>
+      <div>
+        <div class="brand-name">ประชาถิ่น</div>
+        <div class="brand-sub">CITIZEN PORTAL</div>
+      </div>
+    </div>
+    <div class="header-right">
+      <div class="user-info">
+        <span id="headerName">ประชาชน</span>
+        <small id="headerPhone">ผู้ใช้งานระบบ</small>
+      </div>
+      <div class="avatar" id="avatar">ป</div>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="menu-title">เมนูหลัก</div>
+      <button class="menu-item active" data-page="dashboard" onclick="showPage('dashboard',this)">
+        <i class="fa-solid fa-house"></i> หน้าหลัก
+      </button>
+      <button class="menu-item" data-page="complaint" onclick="showPage('complaint',this)">
+        <i class="fa-solid fa-file-circle-plus"></i> แจ้งปัญหาชุมชน
+      </button>
+      <button class="menu-item" data-page="tracking" onclick="showPage('tracking',this)">
+        <i class="fa-solid fa-magnifying-glass"></i> ติดตามคำร้อง
+      </button>
+      <button class="menu-item" data-page="news" onclick="showPage('news',this)">
+        <i class="fa-solid fa-bullhorn"></i> ข่าวประชาสัมพันธ์
+      </button>
+      <button class="menu-item" data-page="about" onclick="showPage('about',this)">
+        <i class="fa-solid fa-circle-info"></i> เกี่ยวกับประชาถิ่น
+      </button>
+      <button class="menu-item logout" onclick="logout()">
+        <i class="fa-solid fa-right-from-bracket"></i> ออกจากระบบ
+      </button>
+    </aside>
+
+    <main class="main">
+      <!-- DASHBOARD -->
+      <section class="page active" id="page-dashboard">
+        <div class="page-heading">
+          <h2>ภาพรวมบริการประชาชน</h2>
+          <p>ยินดีต้อนรับเข้าสู่ระบบบริการประชาชนประชาถิ่น</p>
+        </div>
+
+        <div class="welcome-card">
+          <div>
+            <h2>สวัสดีคุณ <span id="welcomeName">ประชาชน</span> 👋</h2>
+            <p>แจ้งปัญหาชุมชน ติดตามสถานะคำร้อง และรับการแจ้งเตือนอัตโนมัติได้ทันที</p>
+          </div>
+          <div class="welcome-icon"><i class="fa-solid fa-landmark"></i></div>
+        </div>
+
+        <!-- TELEGRAM LINK CARD -->
+        <div class="tg-banner">
+          <div class="tg-left">
+            <div class="tg-icon"><i class="fa-brands fa-telegram"></i></div>
+            <div class="tg-info">
+              <h4 id="tgStatusTitle">เชื่อมต่อ Telegram รับแจ้งเตือนส่วนตัว</h4>
+              <p id="tgStatusDesc">รับข้อความแจ้งเตือนทันทีที่เจ้าหน้าที่อัปเดตสถานะคำร้องของคุณ</p>
+            </div>
+          </div>
+          <div class="tg-actions">
+            <button class="tg-btn" id="tgConnectBtn" onclick="openTelegramConnect()">
+              <i class="fa-brands fa-telegram"></i> เชื่อมบัญชี Telegram
+            </button>
+            <button class="ghost-btn" onclick="refreshTelegramStatus()" title="ตรวจสอบสถานะ">
+              <i class="fa-solid fa-rotate"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon"><i class="fa-solid fa-file-lines"></i></div>
+            <strong id="totalCount">0</strong>
+            <p>คำร้องของฉัน</p>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon" style="color:#D98A2B;background:#FFF4E5"><i class="fa-solid fa-clock"></i></div>
+            <strong id="pendingCount">0</strong>
+            <p>อยู่ระหว่างดำเนินการ</p>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon" style="color:#1E9E74;background:#E7F7F0"><i class="fa-solid fa-circle-check"></i></div>
+            <strong id="doneCount">0</strong>
+            <p>ดำเนินการเสร็จสิ้น</p>
+          </div>
+        </div>
+
+        <div class="section-title">บริการด่วน</div>
+        <div class="services-grid">
+          <button class="service-card" onclick="showPage('complaint')">
+            <div class="service-icon"><i class="fa-solid fa-file-circle-plus"></i></div>
+            <h3>แจ้งปัญหาชุมชน</h3>
+            <p>ส่งเรื่องร้องเรียนหรือแจ้งเหตุชำรุดในพื้นที่ให้เจ้าหน้าที่ตรวจสอบ</p>
+          </button>
+          <button class="service-card" onclick="showPage('tracking')">
+            <div class="service-icon"><i class="fa-solid fa-magnifying-glass-chart"></i></div>
+            <h3>ติดตามคำร้อง</h3>
+            <p>ดูความคืบหน้าและข้อความตอบกลับจากเจ้าหน้าที่แบบเรียลไทม์</p>
+          </button>
+          <button class="service-card" onclick="showPage('news')">
+            <div class="service-icon"><i class="fa-solid fa-bullhorn"></i></div>
+            <h3>ข่าวประชาสัมพันธ์</h3>
+            <p>ติดตามประกาศสำคัญและกิจกรรมในชุมชน</p>
+          </button>
+          <button class="service-card" onclick="showPage('about')">
+            <div class="service-icon"><i class="fa-solid fa-circle-info"></i></div>
+            <h3>เกี่ยวกับประชาถิ่น</h3>
+            <p>ข้อมูลช่องทางการติดต่อและแนวทางการให้บริการประชาชน</p>
+          </button>
+        </div>
+      </section>
+
+      <!-- COMPLAINT FORM -->
+      <section class="page" id="page-complaint">
+        <div class="page-heading">
+          <h2>แจ้งปัญหาชุมชน</h2>
+          <p>กรอกรายละเอียดให้ครบถ้วนเพื่อให้เจ้าหน้าที่เข้าดำเนินการได้รวดเร็ว</p>
+        </div>
+        <div class="content-card">
+          <div class="form-group">
+            <label>หัวข้อเรื่อง *</label>
+            <input id="compSubject" type="text" maxlength="120" placeholder="เช่น ไฟส่องสว่างริมถนนดับหลายดวง">
+          </div>
+          <div class="form-group">
+            <label>ประเภทปัญหา *</label>
+            <select id="compCategory">
+              <option value="ไฟฟ้าและแสงสว่าง">ไฟฟ้าและแสงสว่าง</option>
+              <option value="ถนนและทางเท้า">ถนนและทางเท้า</option>
+              <option value="ประปาและท่อระบายน้ำ">ประปาและท่อระบายน้ำ</option>
+              <option value="ความสะอาดและขยะมูลฝอย">ความสะอาดและขยะมูลฝอย</option>
+              <option value="ความปลอดภัยและจราจร">ความปลอดภัยและจราจร</option>
+              <option value="อื่น ๆ">อื่น ๆ</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>สถานที่เกิดเหตุ / จุดสังเกต *</label>
+            <input id="compLocation" type="text" maxlength="250" placeholder="เช่น ซอย 3 หน้าศาลากลางหมู่บ้าน">
+          </div>
+          <div class="form-group">
+            <label>รายละเอียดเพิ่มเติม *</label>
+            <textarea id="compDescription" maxlength="2000" placeholder="อธิบายลักษณะปัญหาเพิ่มเติม..."></textarea>
+          </div>
+          <button class="submit-btn" id="submitCompBtn" onclick="submitNewComplaint()">
+            <i class="fa-solid fa-paper-plane"></i> ส่งคำร้องเข้าระบบ
+          </button>
+        </div>
+      </section>
+
+      <!-- TRACKING -->
+      <section class="page" id="page-tracking">
+        <div class="page-heading" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+          <div>
+            <h2>ติดตามคำร้องของฉัน</h2>
+            <p>รายการคำร้องทั้งหมดที่แจ้งด้วยเบอร์ <span id="trackPhoneLabel"></span></p>
+          </div>
+          <button class="ghost-btn" onclick="loadCitizenData()">
+            <i class="fa-solid fa-rotate"></i> รีเฟรชข้อมูล
+          </button>
+        </div>
+        <div id="myComplaintsList"></div>
+      </section>
+
+      <!-- NEWS -->
+      <section class="page" id="page-news">
+        <div class="page-heading">
+          <h2>ข่าวประชาสัมพันธ์</h2>
+          <p>ข่าวสารและประกาศอย่างเป็นทางการจากหน่วยงานในชุมชน</p>
+        </div>
+        <div id="citizenNewsList"></div>
+      </section>
+
+      <!-- ABOUT -->
+      <section class="page" id="page-about">
+        <div class="page-heading">
+          <h2>เกี่ยวกับประชาถิ่น (PRACHATHIN)</h2>
+          <p>แพลตฟอร์มดิจิทัลเพื่อการสื่อสารและแก้ไขปัญหาชุมชนอย่างมีส่วนร่วม</p>
+        </div>
+        <div class="content-card">
+          <h3>เป้าหมายของระบบ</h3>
+          <p style="font-size:13px;line-height:1.9;color:var(--muted)">
+            ประชาถิ่นถูกพัฒนาขึ้นเพื่อเป็นสะพานเชื่อมระหว่างประชาชนกับหน่วยงานท้องถิ่น
+            ช่วยให้การแจ้งปัญหาเป็นระบบ มีเลขรับเรื่องชัดเจน ตรวจสอบสถานะได้ทุกขั้นตอน
+            และแจ้งเตือนความคืบหน้ากลับไปยังผู้แจ้งโดยตรงผ่าน Telegram
+          </p>
+        </div>
+        <div class="about-grid">
+          <div class="content-card">
+            <h3><i class="fa-solid fa-clock" style="color:var(--primary);margin-right:6px"></i> เวลาทำการและบริการ</h3>
+            <ul class="about-list">
+              <li><strong>แจ้งเรื่องผ่านเว็บไซต์:</strong> เปิดรับเรื่องตลอด 24 ชั่วโมง</li>
+              <li><strong>เจ้าหน้าที่ตรวจสอบและอัปเดตสถานะ:</strong> จันทร์ – ศุกร์ 08.30 – 16.30 น.</li>
+              <li><strong>แจ้งเตือนความคืบหน้า:</strong> ผ่านหน้าติดตามคำร้องและ Telegram ส่วนตัว</li>
+            </ul>
+          </div>
+          <div class="content-card">
+            <h3><i class="fa-solid fa-phone-volume" style="color:var(--primary);margin-right:6px"></i> สายด่วนและเหตุฉุกเฉิน</h3>
+            <ul class="about-list">
+              <li><strong>เหตุฉุกเฉิน / แจ้งเหตุร้าย:</strong> โทร 191</li>
+              <li><strong>เจ็บป่วยฉุกเฉิน / การแพทย์:</strong> โทร 1669</li>
+              <li><strong>อัคคีภัยและสาธารณภัย:</strong> โทร 199</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</section>
+
+<!-- ==================== 3. STAFF / ADMIN PORTAL ==================== -->
+<section id="staffPortalPage" class="portal-wrap hidden">
+  <header class="header">
+    <div class="brand">
+      <div class="brand-icon" style="background:linear-gradient(140deg,#1E5B94,#0E2D4D)">
+        <i class="fa-solid fa-shield-halved"></i>
+      </div>
+      <div>
+        <div class="brand-name">ประชาถิ่น</div>
+        <div class="brand-sub" id="staffRoleBadge">STAFF PORTAL</div>
+      </div>
+    </div>
+    <div class="header-right">
+      <div class="user-info">
+        <span id="staffHeaderName">เจ้าหน้าที่</span>
+        <small id="staffHeaderRole">ADMIN</small>
+      </div>
+      <div class="avatar" style="background:#123F68;color:white"><i class="fa-solid fa-user-tie"></i></div>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="menu-title">ระบบจัดการ</div>
+      <button class="menu-item active" data-staff-page="complaints" onclick="showStaffPage('complaints',this)">
+        <i class="fa-solid fa-list-check"></i> จัดการคำร้อง
+      </button>
+      <button class="menu-item" data-staff-page="news-manage" onclick="showStaffPage('news-manage',this)">
+        <i class="fa-solid fa-bullhorn"></i> ลงข่าวประชาสัมพันธ์
+      </button>
+      <button class="menu-item logout" onclick="staffLogout()">
+        <i class="fa-solid fa-right-from-bracket"></i> ออกจากระบบ
+      </button>
+    </aside>
+
+    <main class="main">
+      <!-- STAFF COMPLAINTS -->
+      <section class="page active" id="staff-page-complaints">
+        <div class="page-heading" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+          <div>
+            <h2>จัดการคำร้องประชาชน</h2>
+            <p>ตรวจสอบรายละเอียด อัปเดตสถานะ และส่งข้อความแจ้งกลับผู้แจ้ง</p>
+          </div>
+          <button class="ghost-btn" onclick="loadStaffComplaints()">
+            <i class="fa-solid fa-rotate"></i> โหลดใหม่
+          </button>
+        </div>
+
+        <div class="admin-stats-grid">
+          <button type="button" class="admin-stat-card active" data-filter-status="ALL" onclick="selectAdminStatusFilter('ALL')">
+            <strong id="adminTotalCount">0</strong>
+            <span>คำร้องทั้งหมด</span>
+          </button>
+          <button type="button" class="admin-stat-card" data-filter-status="รอตรวจสอบ" onclick="selectAdminStatusFilter('รอตรวจสอบ')">
+            <strong id="adminWaitCount" style="color:#C97A1E">0</strong>
+            <span>รอตรวจสอบ</span>
+          </button>
+          <button type="button" class="admin-stat-card" data-filter-status="กำลังดำเนินการ" onclick="selectAdminStatusFilter('กำลังดำเนินการ')">
+            <strong id="adminWorkCount" style="color:#1769AA">0</strong>
+            <span>กำลังดำเนินการ</span>
+          </button>
+          <button type="button" class="admin-stat-card" data-filter-status="เสร็จสิ้น" onclick="selectAdminStatusFilter('เสร็จสิ้น')">
+            <strong id="adminDoneCount" style="color:#1B8A63">0</strong>
+            <span>เสร็จสิ้น</span>
+          </button>
+        </div>
+
+        <div class="content-card" style="padding:14px">
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <select id="staffStatusFilter" class="text-input" style="max-width:220px" onchange="renderStaffComplaints()">
+              <option value="ALL">ทุกสถานะ</option>
+              <option value="รอตรวจสอบ">รอตรวจสอบ</option>
+              <option value="กำลังดำเนินการ">กำลังดำเนินการ</option>
+              <option value="เสร็จสิ้น">เสร็จสิ้น</option>
+              <option value="ไม่อยู่ในความรับผิดชอบ">ไม่อยู่ในความรับผิดชอบ</option>
+            </select>
+            <input id="staffSearchInput" class="text-input" style="flex:1;min-width:200px" placeholder="ค้นหาเลขรับเรื่อง / หัวข้อ / ชื่อผู้แจ้ง..." oninput="renderStaffComplaints()">
+          </div>
+        </div>
+
+        <div id="staffComplaintsList"></div>
+      </section>
+
+      <!-- STAFF NEWS -->
+      <section class="page" id="staff-page-news-manage">
+        <div class="page-heading">
+          <h2>เผยแพร่ข่าวประชาสัมพันธ์</h2>
+          <p>ประกาศข่าวสารใหม่ให้ประชาชนเห็นบนหน้าเว็บไซต์ทันที</p>
+        </div>
+        <div class="content-card">
+          <div class="form-group">
+            <label>หัวข้อข่าวประชาสัมพันธ์ *</label>
+            <input id="newsTitleInput" type="text" placeholder="เช่น แจ้งกำหนดการซ่อมบำรุงระบบประปาหมู่บ้าน">
+          </div>
+          <div class="form-group">
+            <label>เนื้อหาข่าว *</label>
+            <textarea id="newsContentInput" placeholder="รายละเอียดประกาศ..."></textarea>
+          </div>
+          <button class="submit-btn" id="publishNewsBtn" onclick="publishNews()">
+            <i class="fa-solid fa-paper-plane"></i> เผยแพร่ข่าวทันที
+          </button>
+        </div>
+      </section>
+    </main>
+  </div>
+</section>
+
+<!-- ==================== UPDATE STATUS MODAL (STAFF) ==================== -->
+<div class="modal hidden" id="updateModal">
+  <div class="modal-card">
+    <h2>อัปเดตสถานะคำร้อง</h2>
+    <p id="updateModalSubtitle">เลขรับเรื่อง PT-0000</p>
+
+    <label class="field-label">เลือกสถานะใหม่</label>
+    <select class="text-input" id="updateStatusSelect">
+      <option value="รอตรวจสอบ">รอตรวจสอบ</option>
+      <option value="กำลังดำเนินการ">กำลังดำเนินการ</option>
+      <option value="เสร็จสิ้น">เสร็จสิ้น</option>
+      <option value="ไม่อยู่ในความรับผิดชอบ">ไม่อยู่ในความรับผิดชอบ</option>
+    </select>
+
+    <label class="field-label">หมายเหตุ / ข้อความแจ้งผู้ร้องเรียน</label>
+    <textarea class="text-input" id="updateNoteInput" rows="3" placeholder="เช่น เจ้าหน้าที่ลงพื้นที่ตรวจสอบแล้ว กำลังดำเนินการแก้ไข..."></textarea>
+
+    <div class="modal-actions">
+      <button class="cancel-btn" onclick="closeUpdateModal()">ยกเลิก</button>
+      <button class="login-btn" id="saveStatusBtn" onclick="saveComplaintStatus()">บันทึกการอัปเดต</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast hidden" id="toast"></div>
+
+<script>
+let currentUser = null;
+let currentStaff = null;
+let staffComplaintsCache = [];
+let editingTicketId = '';
+
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.remove('hidden');
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => el.classList.add('hidden'), 3200);
+}
+
+function escapeHtml(str) {
+  return String(str || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function getStatusBadge(status) {
+  if (status === 'เสร็จสิ้น') return '<span class="badge badge-done">เสร็จสิ้น</span>';
+  if (status === 'กำลังดำเนินการ') return '<span class="badge badge-work">กำลังดำเนินการ</span>';
+  if (status === 'ไม่อยู่ในความรับผิดชอบ') return '<span class="badge badge-reject">ไม่อยู่ในความรับผิดชอบ</span>';
+  return '<span class="badge badge-wait">รอตรวจสอบ</span>';
+}
+
+/* ==================== CITIZEN AUTH ==================== */
+function openLogin() {
+  document.getElementById('loginModal').classList.remove('hidden');
+}
+
+function closeLogin() {
+  document.getElementById('loginModal').classList.add('hidden');
+}
+
+function citizenLogin() {
+  const name = document.getElementById('citizenName').value.trim();
+  const phone = document.getElementById('citizenPhone').value.trim();
+
+  if (!name) return showToast('กรุณากรอกชื่อของคุณ');
+  if (!/^0[0-9]{9}$/.test(phone)) return showToast('กรุณากรอกเบอร์โทรศัพท์ 10 หลักให้ถูกต้อง');
+
+  const btn = document.getElementById('citizenLoginBtn');
+  btn.disabled = true;
+  btn.textContent = 'กำลังเข้าสู่ระบบ...';
+
+  google.script.run
+    .withSuccessHandler(res => {
+      btn.disabled = false;
+      btn.textContent = 'เข้าสู่ระบบ';
+      if (!res || !res.success) {
+        return showToast(res && res.message ? res.message : 'เข้าสู่ระบบไม่สำเร็จ');
+      }
+
+      currentUser = { name, phone, telegramLinked: Boolean(res.telegramLinked) };
+      closeLogin();
+      document.getElementById('homePage').classList.add('hidden');
+      document.getElementById('dashboardPage').classList.remove('hidden');
+
+      document.getElementById('headerName').textContent = name;
+      document.getElementById('headerPhone').textContent = phone;
+      document.getElementById('welcomeName').textContent = name;
+      document.getElementById('avatar').textContent = name.charAt(0);
+      document.getElementById('trackPhoneLabel').textContent = phone;
+
+      updateTelegramBannerUI(currentUser.telegramLinked);
+      loadCitizenData();
+      loadNewsForCitizen();
+    })
+    .withFailureHandler(err => {
+      btn.disabled = false;
+      btn.textContent = 'เข้าสู่ระบบ';
+      showToast('เกิดข้อผิดพลาด: ' + err.message);
+    })
+    .registerOrUpdateCitizen(name, phone);
+}
+
+function logout() {
+  currentUser = null;
+  document.getElementById('dashboardPage').classList.add('hidden');
+  document.getElementById('homePage').classList.remove('hidden');
+}
+
+function showPage(pageId, btnEl) {
+  document.querySelectorAll('#dashboardPage .page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + pageId).classList.add('active');
+
+  document.querySelectorAll('#dashboardPage .menu-item').forEach(m => m.classList.remove('active'));
+  if (btnEl) {
+    btnEl.classList.add('active');
+  } else {
+    const match = document.querySelector('#dashboardPage .menu-item[data-page="' + pageId + '"]');
+    if (match) match.classList.add('active');
+  }
+
+  if (pageId === 'tracking') loadCitizenData();
+  if (pageId === 'news') loadNewsForCitizen();
+}
+
+/* ==================== TELEGRAM LINK ==================== */
+function updateTelegramBannerUI(linked) {
+  const title = document.getElementById('tgStatusTitle');
+  const desc = document.getElementById('tgStatusDesc');
+  const btn = document.getElementById('tgConnectBtn');
+
+  if (linked) {
+    title.textContent = 'เชื่อมต่อ Telegram เรียบร้อยแล้ว ✓';
+    desc.textContent = 'ระบบจะส่งการแจ้งเตือนสถานะคำร้องเข้าแชทส่วนตัวของคุณอัตโนมัติ';
+    btn.classList.add('linked');
+    btn.innerHTML = '<i class="fa-solid fa-circle-check"></i> เชื่อมต่อแล้ว';
+  } else {
+    title.textContent = 'เชื่อมต่อ Telegram รับแจ้งเตือนส่วนตัว';
+    desc.textContent = 'กดปุ่มเพื่อเปิดบอท แล้วกด Start ในแอป Telegram เพื่อผูกบัญชี';
+    btn.classList.remove('linked');
+    btn.innerHTML = '<i class="fa-brands fa-telegram"></i> เชื่อมบัญชี Telegram';
+  }
+}
+
+function openTelegramConnect() {
+  if (!currentUser) return;
+  showToast('กำลังสร้างลิงก์เชื่อมต่อ Telegram...');
+  google.script.run
+    .withSuccessHandler(res => {
+      if (!res || !res.success) {
+        return showToast(res && res.message ? res.message : 'ไม่สามารถสร้างลิงก์ได้');
+      }
+      if (res.linked) {
+        currentUser.telegramLinked = true;
+        updateTelegramBannerUI(true);
+        return showToast('บัญชีของคุณเชื่อมต่อ Telegram อยู่แล้วครับ');
+      }
+      window.open(res.url, '_blank');
+      showToast('เปิด Telegram แล้วกดปุ่ม Start จากนั้นกลับมากดปุ่มรีเฟรชครับ');
+    })
+    .withFailureHandler(err => showToast(err.message))
+    .getTelegramLinkUrl(currentUser.phone);
+}
+
+function refreshTelegramStatus() {
+  if (!currentUser) return;
+  google.script.run
+    .withSuccessHandler(res => {
+      if (res && res.success) {
+        currentUser.telegramLinked = Boolean(res.linked);
+        updateTelegramBannerUI(currentUser.telegramLinked);
+        showToast(res.linked ? 'ยืนยันการเชื่อมต่อ Telegram สำเร็จ!' : 'ยังไม่พบการเชื่อมต่อ กรุณากด Start ในบอทก่อนครับ');
+      }
+    })
+    .getTelegramLinkUrl(currentUser.phone);
+}
+
+/* ==================== CITIZEN COMPLAINTS & NEWS ==================== */
+function loadCitizenData() {
+  if (!currentUser) return;
+  const listEl = document.getElementById('myComplaintsList');
+  listEl.innerHTML = '<div class="content-card">กำลังโหลดรายการคำร้อง...</div>';
+
+  google.script.run
+    .withSuccessHandler(res => {
+      if (!res || !res.success) {
+        listEl.innerHTML = '<div class="content-card">ไม่สามารถโหลดข้อมูลได้</div>';
+        return;
+      }
+      const items = res.complaints || [];
+      document.getElementById('totalCount').textContent = items.length;
+      document.getElementById('doneCount').textContent = items.filter(i => i.status === 'เสร็จสิ้น').length;
+      document.getElementById('pendingCount').textContent = items.filter(i => i.status === 'รอตรวจสอบ' || i.status === 'กำลังดำเนินการ').length;
+
+      if (!items.length) {
+        listEl.innerHTML = '<div class="content-card" style="text-align:center;color:var(--muted)">ยังไม่มีประวัติการแจ้งคำร้อง</div>';
+        return;
+      }
+
+      listEl.innerHTML = items.map(item => `
+        <div class="content-card">
+          <div class="ticket-top">
+            <div class="ticket-id-wrap">
+              <span class="ticket-id">${escapeHtml(item.ticketId)}</span>
+              <button type="button" class="copy-id-btn" onclick="copyTicketId('${escapeHtml(item.ticketId)}')">
+                <i class="fa-regular fa-copy"></i> คัดลอก
+              </button>
+            </div>
+            ${getStatusBadge(item.status)}
+          </div>
+          <div class="ticket-title">${escapeHtml(item.subject)}</div>
+          <div class="ticket-meta">
+            ประเภท: ${escapeHtml(item.category)} &bull; สถานที่: ${escapeHtml(item.location)}<br>
+            วันที่แจ้ง: ${escapeHtml(item.date)}
+          </div>
+          ${item.note ? `<div class="staff-note-box"><strong>ข้อความจากเจ้าหน้าที่:</strong> ${escapeHtml(item.note)}</div>` : ''}
+        </div>
+      `).join('');
+    })
+    .withFailureHandler(() => {
+      listEl.innerHTML = '<div class="content-card">ไม่สามารถโหลดข้อมูลได้</div>';
+    })
+    .getMyComplaints(currentUser.phone);
+}
+
+function submitNewComplaint() {
+  if (!currentUser) return;
+  const subject = document.getElementById('compSubject').value.trim();
+  const category = document.getElementById('compCategory').value;
+  const location = document.getElementById('compLocation').value.trim();
+  const description = document.getElementById('compDescription').value.trim();
+
+  if (!subject || !location || !description) {
+    return showToast('กรุณากรอกข้อมูลให้ครบทุกช่อง');
+  }
+
+  const btn = document.getElementById('submitCompBtn');
+  btn.disabled = true;
+  btn.textContent = 'กำลังส่งคำร้อง...';
+
+  google.script.run
+    .withSuccessHandler(res => {
+      btn.disabled = false;
+      btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> ส่งคำร้องเข้าระบบ';
+      if (!res || !res.success) {
+        return showToast(res && res.message ? res.message : 'ส่งคำร้องไม่สำเร็จ');
+      }
+      document.getElementById('compSubject').value = '';
+      document.getElementById('compLocation').value = '';
+      document.getElementById('compDescription').value = '';
+      showToast('ส่งคำร้องสำเร็จ! เลขรับเรื่อง ' + res.ticketId);
+      showPage('tracking');
+    })
+    .withFailureHandler(err => {
+      btn.disabled = false;
+      btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> ส่งคำร้องเข้าระบบ';
+      showToast('ผิดพลาด: ' + err.message);
+    })
+    .submitComplaint({
+      name: currentUser.name,
+      phone: currentUser.phone,
+      subject,
+      category,
+      location,
+      description
+    });
+}
+
+function loadNewsForCitizen() {
+  const box = document.getElementById('citizenNewsList');
+  box.innerHTML = '<div class="content-card">กำลังโหลดข่าวประชาสัมพันธ์...</div>';
+
+  google.script.run
+    .withSuccessHandler(res => {
+      const list = (res && res.news) || [];
+      if (!list.length) {
+        box.innerHTML = '<div class="content-card" style="text-align:center;color:var(--muted)">ยังไม่มีข่าวประชาสัมพันธ์ในขณะนี้</div>';
+        return;
+      }
+      box.innerHTML = list.map(n => `
+        <div class="content-card">
+          <div style="font-size:11px;color:var(--muted);margin-bottom:6px">
+            <i class="fa-regular fa-calendar"></i> ${escapeHtml(n.date)} &bull; โดย ${escapeHtml(n.author)}
+          </div>
+          <h3>${escapeHtml(n.title)}</h3>
+          <p style="font-size:13px;line-height:1.85;color:var(--text);white-space:pre-line">${escapeHtml(n.content)}</p>
+        </div>
+      `).join('');
+    })
+    .getNews();
+}
+
+/* ==================== STAFF / ADMIN PORTAL ==================== */
+function openStaffLogin() {
+  document.getElementById('staffLoginModal').classList.remove('hidden');
+}
+
+function closeStaffLogin() {
+  document.getElementById('staffLoginModal').classList.add('hidden');
+}
+
+function handleStaffLogin() {
+  const username = document.getElementById('staffUsername').value.trim();
+  const password = document.getElementById('staffPassword').value;
+
+  if (!username || !password) return showToast('กรุณากรอกชื่อผู้ใช้งานและรหัสผ่าน');
+
+  const btn = document.getElementById('staffLoginBtn');
+  btn.disabled = true;
+  btn.textContent = 'กำลังตรวจสอบ...';
+
+  google.script.run
+    .withSuccessHandler(res => {
+      btn.disabled = false;
+      btn.textContent = 'เข้าสู่ระบบ';
+      if (!res || !res.success) {
+        return showToast(res && res.message ? res.message : 'เข้าสู่ระบบไม่สำเร็จ');
+      }
+      currentStaff = res.staff;
+      closeStaffLogin();
+      document.getElementById('homePage').classList.add('hidden');
+      document.getElementById('staffPortalPage').classList.remove('hidden');
+
+      document.getElementById('staffHeaderName').textContent = currentStaff.username;
+      document.getElementById('staffHeaderRole').textContent = currentStaff.role;
+      document.getElementById('staffRoleBadge').textContent = currentStaff.role + ' PORTAL';
+
+      loadStaffComplaints();
+    })
+    .withFailureHandler(err => {
+      btn.disabled = false;
+      btn.textContent = 'เข้าสู่ระบบ';
+      showToast('เกิดข้อผิดพลาด: ' + err.message);
+    })
+    .loginStaff(username, password);
+}
+
+function staffLogout() {
+  currentStaff = null;
+  document.getElementById('staffPortalPage').classList.add('hidden');
+  document.getElementById('homePage').classList.remove('hidden');
+}
+
+function showStaffPage(pageId, btnEl) {
+  document.querySelectorAll('#staffPortalPage .page').forEach(p => p.classList.remove('active'));
+  document.getElementById('staff-page-' + pageId).classList.add('active');
+  document.querySelectorAll('#staffPortalPage .menu-item').forEach(m => m.classList.remove('active'));
+  if (btnEl) btnEl.classList.add('active');
+}
+
+function loadStaffComplaints() {
+  if (!currentStaff) return;
+  const container = document.getElementById('staffComplaintsList');
+  container.innerHTML = '<div class="content-card">กำลังโหลดรายการคำร้องทั้งหมด...</div>';
+
+  google.script.run
+    .withSuccessHandler(res => {
+      if (!res || !res.success) {
+        container.innerHTML = '<div class="content-card">โหลดข้อมูลไม่สำเร็จ</div>';
+        return;
+      }
+      staffComplaintsCache = res.complaints || [];
+      renderStaffComplaints();
+    })
+    .getAllComplaintsForStaff(currentStaff.username);
+}
+
+function renderStaffComplaints() {
+  const container = document.getElementById('staffComplaintsList');
+  const filterStatus = document.getElementById('staffStatusFilter').value;
+  const keyword = document.getElementById('staffSearchInput').value.trim().toLowerCase();
+
+  updateAdminSummaryStats(staffComplaintsCache);
+  syncAdminStatActiveCard(filterStatus);
+
+  const filtered = staffComplaintsCache.filter(item => {
+    const matchStatus = filterStatus === 'ALL' || item.status === filterStatus;
+    const matchText = !keyword ||
+      item.ticketId.toLowerCase().includes(keyword) ||
+      item.subject.toLowerCase().includes(keyword) ||
+      item.reporterName.toLowerCase().includes(keyword) ||
+      item.location.toLowerCase().includes(keyword);
+    return matchStatus && matchText;
+  });
+
+  if (!filtered.length) {
+    container.innerHTML = '<div class="content-card" style="text-align:center;color:var(--muted)">ไม่พบรายการคำร้องที่ตรงตามเงื่อนไข</div>';
+    return;
+  }
+
+  container.innerHTML = filtered.map(item => `
+    <div class="content-card">
+      <div class="ticket-top">
+        <div class="ticket-id-wrap">
+          <span class="ticket-id">${escapeHtml(item.ticketId)} &bull; ${escapeHtml(item.category)}</span>
+          <button type="button" class="copy-id-btn" onclick="copyTicketId('${escapeHtml(item.ticketId)}')">
+            <i class="fa-regular fa-copy"></i> คัดลอก
+          </button>
+        </div>
+        ${getStatusBadge(item.status)}
+      </div>
+      <div class="ticket-title">${escapeHtml(item.subject)}</div>
+      <div class="ticket-meta" style="margin-bottom:10px">
+        ผู้แจ้ง: <strong>${escapeHtml(item.reporterName)}</strong> (${escapeHtml(item.phone)})<br>
+        สถานที่: ${escapeHtml(item.location)}<br>
+        รายละเอียด: ${escapeHtml(item.description)}
+      </div>
+      ${item.note ? `<div class="staff-note-box" style="margin-bottom:12px"><strong>หมายเหตุล่าสุด:</strong> ${escapeHtml(item.note)}</div>` : ''}
+      <button class="submit-btn" style="padding:9px 16px;font-size:12px" onclick="openUpdateModal('${escapeHtml(item.ticketId)}')">
+        <i class="fa-solid fa-pen-to-square"></i> อัปเดตสถานะ
+      </button>
+    </div>
+  `).join('');
+}
+
+function openUpdateModal(ticketId) {
+  const item = staffComplaintsCache.find(c => c.ticketId === ticketId);
+  if (!item) return;
+  editingTicketId = ticketId;
+  document.getElementById('updateModalSubtitle').textContent = ticketId + ' - ' + item.subject;
+  document.getElementById('updateStatusSelect').value = item.status;
+  document.getElementById('updateNoteInput').value = item.note || '';
+  document.getElementById('updateModal').classList.remove('hidden');
+}
+
+function closeUpdateModal() {
+  document.getElementById('updateModal').classList.add('hidden');
+  editingTicketId = '';
+}
+
+function saveComplaintStatus() {
+  if (!editingTicketId || !currentStaff) return;
+  const status = document.getElementById('updateStatusSelect').value;
+  const note = document.getElementById('updateNoteInput').value.trim();
+
+  const btn = document.getElementById('saveStatusBtn');
+  btn.disabled = true;
+  btn.textContent = 'กำลังบันทึก...';
+
+  google.script.run
+    .withSuccessHandler(res => {
+      btn.disabled = false;
+      btn.textContent = 'บันทึกการอัปเดต';
+      if (!res || !res.success) {
+        return showToast(res && res.message ? res.message : 'อัปเดตไม่สำเร็จ');
+      }
+      closeUpdateModal();
+      showToast(res.message);
+      loadStaffComplaints();
+    })
+    .withFailureHandler(err => {
+      btn.disabled = false;
+      btn.textContent = 'บันทึกการอัปเดต';
+      showToast('ผิดพลาด: ' + err.message);
+    })
+    .updateComplaintStatus({
+      ticketId: editingTicketId,
+      status,
+      note,
+      actor: currentStaff.username
+    });
+}
+
+function publishNews() {
+  if (!currentStaff) return;
+  const title = document.getElementById('newsTitleInput').value.trim();
+  const content = document.getElementById('newsContentInput').value.trim();
+
+  if (!title || !content) return showToast('กรุณากรอกหัวข้อข่าวและเนื้อหาให้ครบถ้วน');
+
+  const btn = document.getElementById('publishNewsBtn');
+  btn.disabled = true;
+  btn.textContent = 'กำลังเผยแพร่...';
+
+  google.script.run
+    .withSuccessHandler(res => {
+      btn.disabled = false;
+      btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> เผยแพร่ข่าวทันที';
+      if (!res || !res.success) {
+        return showToast(res && res.message ? res.message : 'เผยแพร่ข่าวไม่สำเร็จ');
+      }
+      document.getElementById('newsTitleInput').value = '';
+      document.getElementById('newsContentInput').value = '';
+      showToast(res.message);
+    })
+    .withFailureHandler(err => {
+      btn.disabled = false;
+      btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> เผยแพร่ข่าวทันที';
+      showToast('ผิดพลาด: ' + err.message);
+    })
+    .createNews({
+      title,
+      content,
+      author: currentStaff.username
+    });
+}
+
+function copyTicketId(ticketId) {
+  const cleanId = String(ticketId || '').trim();
+  if (!cleanId) return;
+
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(cleanId)
+      .then(() => showToast('คัดลอกเลขรับเรื่อง ' + cleanId + ' แล้ว'))
+      .catch(() => fallbackCopyText(cleanId));
+  } else {
+    fallbackCopyText(cleanId);
+  }
+}
+
+function fallbackCopyText(text) {
+  const temp = document.createElement('textarea');
+  temp.value = text;
+  document.body.appendChild(temp);
+  temp.select();
+  try {
+    document.execCommand('copy');
+    showToast('คัดลอกเลขรับเรื่อง ' + text + ' แล้ว');
+  } catch (e) {
+    showToast('ไม่สามารถคัดลอกอัตโนมัติได้');
+  }
+  document.body.removeChild(temp);
+}
+
+function selectAdminStatusFilter(status) {
+  const selectEl = document.getElementById('staffStatusFilter');
+  if (selectEl) selectEl.value = status;
+  renderStaffComplaints();
+}
+
+function updateAdminSummaryStats(list) {
+  const items = Array.isArray(list) ? list : [];
+  const total = items.length;
+  const wait = items.filter(x => x.status === 'รอตรวจสอบ').length;
+  const work = items.filter(x => x.status === 'กำลังดำเนินการ').length;
+  const done = items.filter(x => x.status === 'เสร็จสิ้น').length;
+
+  const setText = (id, val) => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = val;
+  };
+
+  setText('adminTotalCount', total);
+  setText('adminWaitCount', wait);
+  setText('adminWorkCount', work);
+  setText('adminDoneCount', done);
+}
+
+function syncAdminStatActiveCard(activeStatus) {
+  document.querySelectorAll('.admin-stat-card').forEach(card => {
+    const cardStatus = card.getAttribute('data-filter-status');
+    card.classList.toggle('active', cardStatus === activeStatus);
+  });
+}
+</script>
+</body>
+</html>
