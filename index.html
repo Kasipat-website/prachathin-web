@@ -2192,9 +2192,9 @@ window.addEventListener('DOMContentLoaded', () => {
   loadHomeLatestNews();
   ensureStaffExportButton();
 });
-/* ==================== CUSTOM LOGO & FAVICON (favicon2.png) ==================== */
+/* ==================== CUSTOM LOGO & FAVICON (assets/favicon2.png) ==================== */
 (function applyCustomBrandLogo() {
-  const logoSrc = 'favicon2.png';
+  const logoSrc = './assets/favicon2.png';
 
   // 1. Update Favicon & Apple Touch Icon
   let iconLink = document.querySelector('link[rel="icon"]');
@@ -2214,7 +2214,7 @@ window.addEventListener('DOMContentLoaded', () => {
   }
   appleLink.href = logoSrc;
 
-  // 2. Replace brand icon boxes on headers with favicon2.png
+  // 2. Replace brand icon boxes on headers with assets/favicon2.png
   const brandIcons = document.querySelectorAll('.brand-icon, .site-logo, .logo-box, .header-logo');
   brandIcons.forEach(el => {
     el.innerHTML = `<img src="${logoSrc}" alt="PRACHATHIN Logo" style="width:100%;height:100%;object-fit:contain;border-radius:10px;">`;
