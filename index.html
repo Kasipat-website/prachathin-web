@@ -1416,20 +1416,10 @@ async function citizenLogin() {
       return showToast(res && res.message ? res.message : 'เข้าสู่ระบบไม่สำเร็จ');
     }
 
-    currentUser = { name, phone, telegramLinked: Boolean(res.telegramLinked) };
+    const userObj = { name, phone, telegramLinked: Boolean(res.telegramLinked) };
+    localStorage.setItem('prachathin_citizen', JSON.stringify(userObj));
     closeLogin();
-    document.getElementById('homePage').classList.add('hidden');
-    document.getElementById('dashboardPage').classList.remove('hidden');
-
-    document.getElementById('headerName').textContent = name;
-    document.getElementById('headerPhone').textContent = phone;
-    document.getElementById('welcomeName').textContent = name;
-    document.getElementById('avatar').textContent = name.charAt(0);
-    document.getElementById('trackPhoneLabel').textContent = phone;
-
-    updateTelegramBannerUI(currentUser.telegramLinked);
-    loadCitizenData();
-    loadNewsForCitizen();
+    restoreCitizenUI(userObj);
   } catch (err) {
     btn.disabled = false;
     btn.textContent = 'เข้าสู่ระบบ';
@@ -1439,6 +1429,7 @@ async function citizenLogin() {
 
 function logout() {
   currentUser = null;
+  localStorage.removeItem('prachathin_citizen');
   document.getElementById('dashboardPage').classList.add('hidden');
   document.getElementById('homePage').classList.remove('hidden');
 }
@@ -1488,6 +1479,7 @@ async function openTelegramConnect() {
     }
     if (res.linked) {
       currentUser.telegramLinked = true;
+      localStorage.setItem('prachathin_citizen', JSON.stringify(currentUser));
       updateTelegramBannerUI(true);
       return showToast('บัญชีของคุณเชื่อมต่อ Telegram อยู่แล้วครับ');
     }
@@ -1504,6 +1496,7 @@ async function refreshTelegramStatus() {
     const res = await apiGet('getTelegramLinkUrl', { phone: currentUser.phone });
     if (res && res.success) {
       currentUser.telegramLinked = Boolean(res.linked);
+      localStorage.setItem('prachathin_citizen', JSON.stringify(currentUser));
       updateTelegramBannerUI(currentUser.telegramLinked);
       showToast(res.linked ? 'ยืนยันการเชื่อมต่อ Telegram สำเร็จ!' : 'ยังไม่พบการเชื่อมต่อ กรุณากด Start ในบอทก่อนครับ');
     }
@@ -1654,16 +1647,9 @@ async function handleStaffLogin() {
     if (!res || !res.success) {
       return showToast(res && res.message ? res.message : 'เข้าสู่ระบบไม่สำเร็จ');
     }
-    currentStaff = res.staff;
+    localStorage.setItem('prachathin_staff', JSON.stringify(res.staff));
     closeStaffLogin();
-    document.getElementById('homePage').classList.add('hidden');
-    document.getElementById('staffPortalPage').classList.remove('hidden');
-
-    document.getElementById('staffHeaderName').textContent = currentStaff.username;
-    document.getElementById('staffHeaderRole').textContent = currentStaff.role;
-    document.getElementById('staffRoleBadge').textContent = currentStaff.role + ' PORTAL';
-
-    loadStaffComplaints();
+    restoreStaffUI(res.staff);
   } catch (err) {
     btn.disabled = false;
     btn.textContent = 'เข้าสู่ระบบ';
@@ -1673,6 +1659,7 @@ async function handleStaffLogin() {
 
 function staffLogout() {
   currentStaff = null;
+  localStorage.removeItem('prachathin_staff');
   document.getElementById('staffPortalPage').classList.add('hidden');
   document.getElementById('homePage').classList.remove('hidden');
 }
@@ -1891,6 +1878,53 @@ function syncAdminStatActiveCard(activeStatus) {
     card.classList.toggle('active', cardStatus === activeStatus);
   });
 }
+
+/* ==================== RESTORE SESSION ON REFRESH ==================== */
+function restoreCitizenUI(user) {
+  currentUser = user;
+  document.getElementById('homePage').classList.add('hidden');
+  document.getElementById('staffPortalPage').classList.add('hidden');
+  document.getElementById('dashboardPage').classList.remove('hidden');
+
+  document.getElementById('headerName').textContent = user.name;
+  document.getElementById('headerPhone').textContent = user.phone;
+  document.getElementById('welcomeName').textContent = user.name;
+  document.getElementById('avatar').textContent = user.name.charAt(0);
+  document.getElementById('trackPhoneLabel').textContent = user.phone;
+
+  updateTelegramBannerUI(Boolean(user.telegramLinked));
+  loadCitizenData();
+  loadNewsForCitizen();
+}
+
+function restoreStaffUI(staff) {
+  currentStaff = staff;
+  document.getElementById('homePage').classList.add('hidden');
+  document.getElementById('dashboardPage').classList.add('hidden');
+  document.getElementById('staffPortalPage').classList.remove('hidden');
+
+  document.getElementById('staffHeaderName').textContent = staff.username;
+  document.getElementById('staffHeaderRole').textContent = staff.role;
+  document.getElementById('staffRoleBadge').textContent = staff.role + ' PORTAL';
+
+  loadStaffComplaints();
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+  try {
+    const savedStaff = localStorage.getItem('prachathin_staff');
+    if (savedStaff) {
+      return restoreStaffUI(JSON.parse(savedStaff));
+    }
+    const savedCitizen = localStorage.getItem('prachathin_citizen');
+    if (savedCitizen) {
+      return restoreCitizenUI(JSON.parse(savedCitizen));
+    }
+  } catch (e) {
+    localStorage.removeItem('prachathin_staff');
+    localStorage.removeItem('prachathin_citizen');
+  }
+});
 </script>
 </body>
 </html>
