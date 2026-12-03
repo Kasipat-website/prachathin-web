@@ -1925,6 +1925,273 @@ window.addEventListener('DOMContentLoaded', () => {
     localStorage.removeItem('prachathin_citizen');
   }
 });
+/* ==================== 1. 3-STEP PROGRESS TIMELINE FOR CITIZEN TRACKING ==================== */
+function renderStatusTimeline(status) {
+  const normalized = String(status || 'รอตรวจสอบ').trim();
+  const isRejected = normalized === 'ไม่อยู่ในความรับผิดชอบ';
+
+  let step1Done = true;
+  let step2Active = false;
+  let step2Done = false;
+  let step3Done = false;
+
+  if (normalized === 'กำลังดำเนินการ') {
+    step2Active = true;
+  } else if (normalized === 'เสร็จสิ้น') {
+    step2Done = true;
+    step3Done = true;
+  } else if (isRejected) {
+    step2Active = true;
+  }
+
+  const s1Class = step1Done ? 'done' : '';
+  const s2Class = step2Done ? 'done' : (step2Active ? 'active' : '');
+  const s3Class = step3Done ? 'done' : '';
+  const step3Label = isRejected ? 'ไม่อยู่ในความรับผิดชอบ' : 'เสร็จสิ้น';
+
+  return `
+    <div class="status-timeline" aria-label="ความคืบหน้าคำร้อง">
+      <div class="tl-step ${s1Class}">
+        <span class="tl-dot"><i class="fa-solid fa-check"></i></span>
+        <span class="tl-label">รับเรื่องแล้ว</span>
+      </div>
+      <div class="tl-line ${step2Done || step2Active ? 'filled' : ''}"></div>
+      <div class="tl-step ${s2Class}">
+        <span class="tl-dot"><i class="fa-solid fa-gear"></i></span>
+        <span class="tl-label">กำลังดำเนินการ</span>
+      </div>
+      <div class="tl-line ${step3Done ? 'filled' : ''}"></div>
+      <div class="tl-step ${s3Class}">
+        <span class="tl-dot"><i class="fa-solid fa-flag-checkered"></i></span>
+        <span class="tl-label">${escapeHtml(step3Label)}</span>
+      </div>
+    </div>
+  `;
+}
+
+// Enhance citizen complaint cards with 3-step timeline automatically
+const _origLoadCitizenData = loadCitizenData;
+loadCitizenData = async function() {
+  await _origLoadCitizenData();
+  if (!currentUser) return;
+
+  try {
+    const res = await apiGet('getMyComplaints', { phone: currentUser.phone });
+    const items = (res && res.success && Array.isArray(res.complaints)) ? res.complaints : [];
+    const listEl = document.getElementById('myComplaintsList');
+    if (!listEl || !items.length) return;
+
+    listEl.innerHTML = items.map(item => `
+      <div class="content-card">
+        <div class="ticket-top">
+          <div class="ticket-id-wrap">
+            <span class="ticket-id">${escapeHtml(item.ticketId)}</span>
+            <button type="button" class="copy-id-btn" onclick="copyTicketId('${escapeHtml(item.ticketId)}')">
+              <i class="fa-regular fa-copy"></i> คัดลอก
+            </button>
+          </div>
+          ${getStatusBadge(item.status)}
+        </div>
+        <div class="ticket-title">${escapeHtml(item.subject)}</div>
+        <div class="ticket-meta">
+          ประเภท: ${escapeHtml(item.category)} &bull; สถานที่: ${escapeHtml(item.location)}<br>
+          วันที่แจ้ง: ${escapeHtml(item.date)}
+        </div>
+        ${renderStatusTimeline(item.status)}
+        ${item.note ? `<div class="staff-note-box"><strong>ข้อความจากเจ้าหน้าที่:</strong> ${escapeHtml(item.note)}</div>` : ''}
+      </div>
+    `).join('');
+  } catch (_) {}
+};
+
+/* ==================== 2. PUBLIC LATEST NEWS ON HOME PAGE ==================== */
+async function loadHomeLatestNews() {
+  const homeEl = document.getElementById('homePage');
+  if (!homeEl) return;
+
+  let section = document.getElementById('homeLatestNewsSection');
+  if (!section) {
+    section = document.createElement('section');
+    section.id = 'homeLatestNewsSection';
+    section.style.cssText = 'max-width:960px;width:100%;margin:0 auto 40px;padding:0 20px;';
+    section.innerHTML = `
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;gap:10px;flex-wrap:wrap">
+        <h3 style="font-size:16px;font-weight:800;color:var(--primary-dark)">
+          <i class="fa-solid fa-bullhorn" style="color:var(--primary);margin-right:6px"></i> ข่าวประชาสัมพันธ์ล่าสุด
+        </h3>
+        <span style="font-size:12px;color:var(--muted)">อัปเดตประกาศจากชุมชน</span>
+      </div>
+      <div id="homeLatestNewsList" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px">
+        <div class="content-card" style="margin:0;color:var(--muted);font-size:13px">กำลังโหลดข่าวสารล่าสุด...</div>
+      </div>
+    `;
+    const footer = homeEl.querySelector('.home-footer');
+    if (footer) {
+      homeEl.insertBefore(section, footer);
+    } else {
+      homeEl.appendChild(section);
+    }
+  }
+
+  const listBox = document.getElementById('homeLatestNewsList');
+  if (!listBox) return;
+
+  try {
+    const res = await apiGet('getNews');
+    const items = ((res && res.news) || []).slice(0, 3);
+    if (!items.length) {
+      listBox.innerHTML = '<div class="content-card" style="margin:0;color:var(--muted);font-size:13px">ยังไม่มีข่าวประชาสัมพันธ์ในขณะนี้</div>';
+      return;
+    }
+
+    listBox.innerHTML = items.map(n => `
+      <div class="content-card" style="margin:0">
+        <div style="font-size:11px;color:var(--muted);margin-bottom:6px">
+          <i class="fa-regular fa-calendar"></i> ${escapeHtml(n.date || '')}
+        </div>
+        <h3 style="font-size:14px;margin-bottom:8px">${escapeHtml(n.title || '')}</h3>
+        <p style="font-size:12px;line-height:1.75;color:var(--muted);white-space:pre-line">${escapeHtml(n.content || '')}</p>
+      </div>
+    `).join('');
+  } catch (_) {
+    listBox.innerHTML = '<div class="content-card" style="margin:0;color:var(--muted);font-size:13px">ไม่สามารถโหลดข่าวสารล่าสุดได้ในขณะนี้</div>';
+  }
+}
+
+/* ==================== 3. EXPORT CSV FOR STAFF PORTAL ==================== */
+function ensureStaffExportButton() {
+  const filterCard = document.querySelector('#staff-page-complaints .content-card');
+  if (!filterCard || document.getElementById('exportComplaintsCsvBtn')) return;
+
+  const row = filterCard.querySelector('div');
+  if (!row) return;
+
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.id = 'exportComplaintsCsvBtn';
+  btn.className = 'ghost-btn';
+  btn.style.cssText = 'background:#E8F7F1;color:#1B8A63;font-weight:700;display:inline-flex;align-items:center;gap:6px;white-space:nowrap';
+  btn.innerHTML = '<i class="fa-solid fa-file-csv"></i> ส่งออก CSV';
+  btn.onclick = exportStaffComplaintsCsv;
+  row.appendChild(btn);
+}
+
+function csvEscape(val) {
+  const s = String(val ?? '').replace(/"/g, '""');
+  return `"${s}"`;
+}
+
+function exportStaffComplaintsCsv() {
+  const filterStatus = document.getElementById('staffStatusFilter')?.value || 'ALL';
+  const keyword = (document.getElementById('staffSearchInput')?.value || '').trim().toLowerCase();
+
+  const rowsToExport = (staffComplaintsCache || []).filter(item => {
+    const matchStatus = filterStatus === 'ALL' || item.status === filterStatus;
+    const matchText = !keyword ||
+      String(item.ticketId || '').toLowerCase().includes(keyword) ||
+      String(item.subject || '').toLowerCase().includes(keyword) ||
+      String(item.reporterName || '').toLowerCase().includes(keyword) ||
+      String(item.location || '').toLowerCase().includes(keyword);
+    return matchStatus && matchText;
+  });
+
+  if (!rowsToExport.length) {
+    return showToast('ไม่มีข้อมูลคำร้องสำหรับส่งออก');
+  }
+
+  const headers = ['เลขรับเรื่อง', 'หมวดหมู่', 'หัวข้อเรื่อง', 'ผู้แจ้ง', 'เบอร์โทรศัพท์', 'สถานที่', 'สถานะ', 'หมายเหตุเจ้าหน้าที่', 'วันที่แจ้ง'];
+  const lines = [
+    headers.map(csvEscape).join(','),
+    ...rowsToExport.map(item => [
+      item.ticketId,
+      item.category,
+      item.subject,
+      item.reporterName,
+      item.phone,
+      item.location,
+      item.status,
+      item.note || '',
+      item.date || ''
+    ].map(csvEscape).join(','))
+  ];
+
+  // UTF-8 BOM so Thai characters open cleanly in Microsoft Excel
+  const blob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  const dateStamp = new Date().toISOString().slice(0, 10);
+  a.href = url;
+  a.download = `prachathin-complaints-${dateStamp}.csv`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+
+  showToast(`ส่งออกรายงาน ${rowsToExport.length} รายการเรียบร้อยแล้ว`);
+}
+
+const _origRenderStaffComplaints = renderStaffComplaints;
+renderStaffComplaints = function() {
+  ensureStaffExportButton();
+  _origRenderStaffComplaints();
+};
+
+// Inject minimal styling for the 3-step timeline
+(function injectTimelineStyle() {
+  if (document.getElementById('prachathinTimelineStyle')) return;
+  const style = document.createElement('style');
+  style.id = 'prachathinTimelineStyle';
+  style.textContent = `
+    .status-timeline {
+      display:flex;
+      align-items:center;
+      gap:6px;
+      margin:12px 0 4px;
+      padding:10px 12px;
+      background:#F7FAFD;
+      border:1px solid var(--border);
+      border-radius:12px;
+    }
+    .tl-step {
+      display:flex;
+      align-items:center;
+      gap:6px;
+      font-size:11px;
+      color:var(--muted);
+      font-weight:600;
+      white-space:nowrap;
+    }
+    .tl-dot {
+      width:20px;
+      height:20px;
+      border-radius:50%;
+      display:grid;
+      place-items:center;
+      background:#E3ECF5;
+      color:#7B8C9F;
+      font-size:10px;
+      flex-shrink:0;
+    }
+    .tl-step.done { color:#1B8A63; }
+    .tl-step.done .tl-dot { background:#E7F7F0; color:#1B8A63; }
+    .tl-step.active { color:var(--primary); }
+    .tl-step.active .tl-dot { background:#E6F3FE; color:var(--primary); }
+    .tl-line {
+      flex:1;
+      height:2px;
+      background:#E3ECF5;
+      min-width:14px;
+      border-radius:2px;
+    }
+    .tl-line.filled { background:var(--primary); }
+  `;
+  document.head.appendChild(style);
+})();
+
+window.addEventListener('DOMContentLoaded', () => {
+  loadHomeLatestNews();
+  ensureStaffExportButton();
+});
 </script>
 </body>
 </html>
