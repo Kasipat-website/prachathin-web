@@ -411,7 +411,7 @@ button:disabled {
   flex:1;
   min-width:0;
   width:100%;
-  padding:26px 32px;
+  padding:30px 36px;
 }
 
 .page {
@@ -423,7 +423,7 @@ button:disabled {
 }
 
 .page-heading {
-  margin-bottom:18px;
+  margin-bottom:22px;
 }
 
 .page-heading h2 {
@@ -438,90 +438,36 @@ button:disabled {
   margin-top:4px;
 }
 
-/* DASHBOARD 2-COLUMN LAYOUT */
-.dash-grid {
-  display:grid;
-  grid-template-columns:minmax(0, 1.55fr) minmax(300px, 1fr);
-  gap:20px;
-  align-items:start;
-}
-
-.dash-col-main,
-.dash-col-side {
-  min-width:0;
-}
-
 /* WELCOME */
 .welcome-card {
   background:linear-gradient(120deg,#1769AA,#123B63);
-  border-radius:18px;
-  padding:22px 24px;
+  border-radius:20px;
+  padding:28px;
   color:white;
   display:flex;
   align-items:center;
   justify-content:space-between;
-  gap:16px;
   box-shadow:var(--shadow);
 }
 
 .welcome-card h2 {
-  font-size:20px;
-  margin-bottom:4px;
+  font-size:21px;
+  margin-bottom:6px;
 }
 
 .welcome-card p {
   color:#D5E9F8;
   font-size:12px;
-  line-height:1.65;
-}
-
-.welcome-actions {
-  margin-top:14px;
-  display:flex;
-  gap:10px;
-  flex-wrap:wrap;
-}
-
-.welcome-cta {
-  padding:9px 15px;
-  border-radius:10px;
-  background:white;
-  color:var(--primary-dark);
-  font-size:12px;
-  font-weight:700;
-  display:inline-flex;
-  align-items:center;
-  gap:7px;
-}
-
-.welcome-cta:hover {
-  background:#EAF4FC;
-}
-
-.welcome-cta-ghost {
-  padding:9px 14px;
-  border-radius:10px;
-  background:rgba(255,255,255,.14);
-  color:white;
-  font-size:12px;
-  font-weight:600;
-  display:inline-flex;
-  align-items:center;
-  gap:7px;
-}
-
-.welcome-cta-ghost:hover {
-  background:rgba(255,255,255,.22);
+  line-height:1.8;
 }
 
 .welcome-icon {
-  font-size:48px;
-  opacity:.22;
-  flex-shrink:0;
+  font-size:56px;
+  opacity:.24;
 }
 
 .ghost-btn {
-  padding:9px 13px;
+  padding:10px 13px;
   border-radius:10px;
   background:#F2F6FA;
   color:var(--text);
@@ -533,65 +479,60 @@ button:disabled {
 .stats-grid {
   display:grid;
   grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:14px;
-  margin:16px 0 20px;
+  gap:16px;
+  margin:22px 0;
 }
 
 .stat-card {
   background:white;
   border:1px solid var(--border);
-  border-radius:15px;
-  padding:15px 16px;
+  border-radius:16px;
+  padding:20px;
   box-shadow:var(--shadow);
-  display:flex;
-  align-items:center;
-  gap:12px;
 }
 
 .stat-icon {
-  width:38px;
-  height:38px;
+  width:40px;
+  height:40px;
   display:grid;
   place-items:center;
   background:#EAF4FC;
   color:var(--primary);
-  border-radius:11px;
-  font-size:15px;
-  flex-shrink:0;
+  border-radius:12px;
+  font-size:16px;
+  margin-bottom:14px;
 }
 
 .stat-card strong {
-  display:block;
-  font-size:22px;
-  line-height:1.15;
+  font-size:26px;
   color:var(--primary-dark);
 }
 
 .stat-card p {
   color:var(--muted);
-  font-size:11px;
-  margin-top:2px;
+  font-size:12px;
+  margin-top:4px;
 }
 
 /* SERVICES & CARDS */
 .section-title {
-  font-size:14px;
+  font-size:15px;
   font-weight:700;
   color:var(--primary-dark);
-  margin-bottom:12px;
+  margin:24px 0 14px;
 }
 
 .services-grid {
   display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:12px;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:15px;
 }
 
 .service-card {
   background:white;
   border:1px solid var(--border);
-  border-radius:15px;
-  padding:15px;
+  border-radius:16px;
+  padding:20px;
   text-align:left;
   box-shadow:var(--shadow);
 }
@@ -602,42 +543,42 @@ button:disabled {
 }
 
 .service-icon {
-  width:36px;
-  height:36px;
-  border-radius:10px;
+  width:44px;
+  height:44px;
+  border-radius:12px;
   background:#EAF4FC;
   color:var(--primary);
   display:grid;
   place-items:center;
-  font-size:15px;
-  margin-bottom:10px;
+  font-size:18px;
+  margin-bottom:12px;
 }
 
 .service-card h3 {
   color:var(--primary-dark);
-  font-size:13px;
-  margin-bottom:4px;
+  font-size:14px;
+  margin-bottom:5px;
 }
 
 .service-card p {
   color:var(--muted);
-  font-size:11px;
-  line-height:1.55;
+  font-size:12px;
+  line-height:1.7;
 }
 
 .content-card {
   background:white;
   border:1px solid var(--border);
   border-radius:16px;
-  padding:20px;
-  margin-bottom:14px;
+  padding:22px;
+  margin-bottom:16px;
   box-shadow:var(--shadow);
 }
 
 .content-card h3 {
   font-size:15px;
   color:var(--primary-dark);
-  margin-bottom:12px;
+  margin-bottom:14px;
 }
 
 .form-group {
@@ -669,7 +610,7 @@ button:disabled {
 }
 
 .submit-btn {
-  padding:12px 20px;
+  padding:13px 24px;
   background:var(--primary);
   color:white;
   border-radius:10px;
@@ -823,9 +764,9 @@ button:disabled {
   color: var(--primary-dark);
 }
 
-@media (max-width: 1080px) {
-  .dash-grid {
-    grid-template-columns:1fr;
+@media (max-width: 1024px) {
+  .services-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -864,8 +805,9 @@ button:disabled {
   }
   .logout { margin-top:0; }
   .main { padding:18px 14px; }
-  .welcome-card { padding:18px; }
-  .stats-grid { grid-template-columns:1fr; gap:10px; }
+  .stats-grid { gap:10px; }
+  .stat-card { padding:14px; }
+  .stat-card strong { font-size:21px; }
   .services-grid { grid-template-columns:1fr; }
 }
 </style>
@@ -1014,94 +956,54 @@ button:disabled {
           <p>ยินดีต้อนรับเข้าสู่ระบบบริการประชาชนประชาถิ่น</p>
         </div>
 
-        <div class="dash-grid">
-          <div class="dash-col-main">
-            <div class="welcome-card">
-              <div>
-                <h2>สวัสดีคุณ <span id="welcomeName">ประชาชน</span> 👋</h2>
-                <p>แจ้งปัญหาชุมชนและติดตามสถานะคำร้องได้ทันที ระบบแจ้งเตือนไปยังกลุ่มเจ้าหน้าที่อัตโนมัติ</p>
-                <div class="welcome-actions">
-                  <button class="welcome-cta" onclick="showPage('complaint')">
-                    <i class="fa-solid fa-plus"></i> แจ้งปัญหาชุมชน
-                  </button>
-                  <button class="welcome-cta-ghost" onclick="showPage('tracking')">
-                    <i class="fa-solid fa-magnifying-glass"></i> ติดตามคำร้อง
-                  </button>
-                </div>
-              </div>
-              <div class="welcome-icon"><i class="fa-solid fa-landmark"></i></div>
-            </div>
-
-            <div class="stats-grid">
-              <div class="stat-card">
-                <div class="stat-icon"><i class="fa-solid fa-file-lines"></i></div>
-                <div>
-                  <strong id="totalCount">0</strong>
-                  <p>คำร้องของฉัน</p>
-                </div>
-              </div>
-              <div class="stat-card">
-                <div class="stat-icon" style="color:#D98A2B;background:#FFF4E5"><i class="fa-solid fa-clock"></i></div>
-                <div>
-                  <strong id="pendingCount">0</strong>
-                  <p>อยู่ระหว่างดำเนินการ</p>
-                </div>
-              </div>
-              <div class="stat-card">
-                <div class="stat-icon" style="color:#1E9E74;background:#E7F7F0"><i class="fa-solid fa-circle-check"></i></div>
-                <div>
-                  <strong id="doneCount">0</strong>
-                  <p>ดำเนินการเสร็จสิ้น</p>
-                </div>
-              </div>
-            </div>
-
-            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
-              <div class="section-title" style="margin:0">คำร้องล่าสุดของคุณ</div>
-              <button class="ghost-btn" onclick="showPage('tracking')">ดูทั้งหมด →</button>
-            </div>
-            <div id="dashboardRecentComplaints">
-              <div class="content-card" style="text-align:center;color:var(--muted);font-size:13px">
-                กำลังโหลดรายการล่าสุด...
-              </div>
-            </div>
+        <div class="welcome-card">
+          <div>
+            <h2>สวัสดีคุณ <span id="welcomeName">ประชาชน</span> 👋</h2>
+            <p>แจ้งปัญหาชุมชนและติดตามสถานะคำร้องได้ทันที ระบบแจ้งเตือนไปยังกลุ่มเจ้าหน้าที่อัตโนมัติ</p>
           </div>
+          <div class="welcome-icon"><i class="fa-solid fa-landmark"></i></div>
+        </div>
 
-          <div class="dash-col-side">
-            <div class="section-title">บริการด่วน</div>
-            <div class="services-grid">
-              <button class="service-card" onclick="showPage('complaint')">
-                <div class="service-icon"><i class="fa-solid fa-file-circle-plus"></i></div>
-                <h3>แจ้งปัญหาชุมชน</h3>
-                <p>ส่งเรื่องร้องเรียนหรือแจ้งเหตุชำรุดในพื้นที่</p>
-              </button>
-              <button class="service-card" onclick="showPage('tracking')">
-                <div class="service-icon"><i class="fa-solid fa-magnifying-glass-chart"></i></div>
-                <h3>ติดตามคำร้อง</h3>
-                <p>ดูความคืบหน้าและหมายเหตุจากเจ้าหน้าที่</p>
-              </button>
-              <button class="service-card" onclick="showPage('news')">
-                <div class="service-icon"><i class="fa-solid fa-bullhorn"></i></div>
-                <h3>ข่าวประชาสัมพันธ์</h3>
-                <p>ประกาศสำคัญและกิจกรรมในชุมชน</p>
-              </button>
-              <button class="service-card" onclick="showPage('about')">
-                <div class="service-icon"><i class="fa-solid fa-circle-info"></i></div>
-                <h3>เกี่ยวกับประชาถิ่น</h3>
-                <p>ข้อมูลช่องทางติดต่อและสายด่วน</p>
-              </button>
-            </div>
-
-            <div style="display:flex;align-items:center;justify-content:space-between;margin:20px 0 12px">
-              <div class="section-title" style="margin:0">ข่าวประชาสัมพันธ์ล่าสุด</div>
-              <button class="ghost-btn" onclick="showPage('news')">ทั้งหมด →</button>
-            </div>
-            <div id="dashboardRecentNews">
-              <div class="content-card" style="color:var(--muted);font-size:12px">
-                กำลังโหลดข่าวสาร...
-              </div>
-            </div>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon"><i class="fa-solid fa-file-lines"></i></div>
+            <strong id="totalCount">0</strong>
+            <p>คำร้องของฉัน</p>
           </div>
+          <div class="stat-card">
+            <div class="stat-icon" style="color:#D98A2B;background:#FFF4E5"><i class="fa-solid fa-clock"></i></div>
+            <strong id="pendingCount">0</strong>
+            <p>อยู่ระหว่างดำเนินการ</p>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon" style="color:#1E9E74;background:#E7F7F0"><i class="fa-solid fa-circle-check"></i></div>
+            <strong id="doneCount">0</strong>
+            <p>ดำเนินการเสร็จสิ้น</p>
+          </div>
+        </div>
+
+        <div class="section-title">บริการด่วน</div>
+        <div class="services-grid">
+          <button class="service-card" onclick="showPage('complaint')">
+            <div class="service-icon"><i class="fa-solid fa-file-circle-plus"></i></div>
+            <h3>แจ้งปัญหาชุมชน</h3>
+            <p>ส่งเรื่องร้องเรียนหรือแจ้งเหตุชำรุดในพื้นที่ให้เจ้าหน้าที่ตรวจสอบ</p>
+          </button>
+          <button class="service-card" onclick="showPage('tracking')">
+            <div class="service-icon"><i class="fa-solid fa-magnifying-glass-chart"></i></div>
+            <h3>ติดตามคำร้อง</h3>
+            <p>ดูความคืบหน้าและข้อความตอบกลับจากเจ้าหน้าที่แบบเรียลไทม์</p>
+          </button>
+          <button class="service-card" onclick="showPage('news')">
+            <div class="service-icon"><i class="fa-solid fa-bullhorn"></i></div>
+            <h3>ข่าวประชาสัมพันธ์</h3>
+            <p>ติดตามประกาศสำคัญและกิจกรรมในชุมชน</p>
+          </button>
+          <button class="service-card" onclick="showPage('about')">
+            <div class="service-icon"><i class="fa-solid fa-circle-info"></i></div>
+            <h3>เกี่ยวกับประชาถิ่น</h3>
+            <p>ข้อมูลช่องทางการติดต่อและแนวทางการให้บริการประชาชน</p>
+          </button>
         </div>
       </section>
 
@@ -1478,31 +1380,6 @@ async function loadCitizenData() {
       i => i.status === 'รอตรวจสอบ' || i.status === 'กำลังดำเนินการ'
     ).length;
 
-    const recentBox = document.getElementById('dashboardRecentComplaints');
-    if (recentBox) {
-      const recentItems = items.slice(0, 3);
-      if (!recentItems.length) {
-        recentBox.innerHTML = `
-          <div class="content-card" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px">
-            <span style="color:var(--muted);font-size:13px">ยังไม่มีรายการแจ้งปัญหาในระบบ</span>
-            <button class="submit-btn" style="padding:9px 16px;font-size:12px" onclick="showPage('complaint')">
-              <i class="fa-solid fa-plus"></i> แจ้งปัญหาแรก
-            </button>
-          </div>`;
-      } else {
-        recentBox.innerHTML = recentItems.map(item => `
-          <div class="content-card" style="padding:15px 18px;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
-            <div>
-              <div style="font-size:11px;font-weight:800;color:var(--primary)">${escapeHtml(item.ticketId)} &bull; ${escapeHtml(item.category)}</div>
-              <div style="font-size:13px;font-weight:700;color:var(--primary-dark);margin-top:2px">${escapeHtml(item.subject)}</div>
-              <div style="font-size:11px;color:var(--muted);margin-top:2px">สถานที่: ${escapeHtml(item.location)} &bull; ${escapeHtml(item.date)}</div>
-            </div>
-            ${getStatusBadge(item.status)}
-          </div>
-        `).join('');
-      }
-    }
-
     if (!items.length) {
       listEl.innerHTML = '<div class="content-card" style="text-align:center;color:var(--muted)">ยังไม่มีประวัติการแจ้งคำร้อง</div>';
       return;
@@ -1579,7 +1456,6 @@ async function submitNewComplaint() {
 
 async function loadNewsForCitizen() {
   const box = document.getElementById('citizenNewsList');
-  const sideBox = document.getElementById('dashboardRecentNews');
   box.innerHTML = '<div class="content-card">กำลังโหลดข่าวประชาสัมพันธ์...</div>';
 
   try {
@@ -1587,9 +1463,6 @@ async function loadNewsForCitizen() {
     const list = (res && res.news) || [];
     if (!list.length) {
       box.innerHTML = '<div class="content-card" style="text-align:center;color:var(--muted)">ยังไม่มีข่าวประชาสัมพันธ์ในขณะนี้</div>';
-      if (sideBox) {
-        sideBox.innerHTML = '<div class="content-card" style="color:var(--muted);font-size:12px">ยังไม่มีข่าวประชาสัมพันธ์ในขณะนี้</div>';
-      }
       return;
     }
     box.innerHTML = list.map(n => `
@@ -1601,23 +1474,8 @@ async function loadNewsForCitizen() {
         <p style="font-size:13px;line-height:1.85;color:var(--text);white-space:pre-line">${escapeHtml(n.content)}</p>
       </div>
     `).join('');
-
-    if (sideBox) {
-      sideBox.innerHTML = list.slice(0, 2).map(n => `
-        <div class="content-card" style="padding:14px 16px;margin-bottom:10px">
-          <div style="font-size:11px;color:var(--muted);margin-bottom:4px">
-            <i class="fa-regular fa-calendar"></i> ${escapeHtml(n.date)}
-          </div>
-          <div style="font-size:13px;font-weight:700;color:var(--primary-dark);margin-bottom:4px">${escapeHtml(n.title)}</div>
-          <p style="font-size:12px;line-height:1.6;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">${escapeHtml(n.content)}</p>
-        </div>
-      `).join('');
-    }
   } catch (err) {
     box.innerHTML = '<div class="content-card">ไม่สามารถโหลดข่าวประชาสัมพันธ์ได้</div>';
-    if (sideBox) {
-      sideBox.innerHTML = '<div class="content-card" style="color:var(--muted);font-size:12px">ไม่สามารถโหลดข่าวสารได้</div>';
-    }
   }
 }
 
