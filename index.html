@@ -408,12 +408,11 @@ button:disabled {
 
 /* MAIN */
 .main {
-  flex:1;
-  min-width:0;
-  padding:30px;
-  max-width:1100px;
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  padding: 28px 36px;
 }
-
 .page {
   display:none;
 }
@@ -590,9 +589,9 @@ button:disabled {
 }
 
 .services-grid {
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:15px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
 }
 
 .service-card {
@@ -863,12 +862,9 @@ button:disabled {
   color: var(--primary-dark);
 }
 
-@media (max-width: 820px) {
-  .admin-stats-grid {
+@media (max-width: 1024px) {
+  .services-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .about-grid {
-    grid-template-columns: 1fr;
   }
 }
 </style>
