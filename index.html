@@ -1130,8 +1130,14 @@ button:disabled {
       <button class="menu-item active" data-staff-page="complaints" onclick="showStaffPage('complaints',this)">
         <i class="fa-solid fa-list-check"></i> จัดการคำร้อง
       </button>
+      <button class="menu-item" data-staff-page="news-view" onclick="showStaffPage('news-view',this)">
+        <i class="fa-solid fa-newspaper"></i> ข่าวประชาสัมพันธ์
+      </button>
       <button class="menu-item" data-staff-page="news-manage" onclick="showStaffPage('news-manage',this)">
         <i class="fa-solid fa-bullhorn"></i> ลงข่าวประชาสัมพันธ์
+      </button>
+      <button class="menu-item" data-staff-page="password-manage" onclick="showStaffPage('password-manage',this)">
+        <i class="fa-solid fa-key"></i> เปลี่ยนรหัสผ่าน
       </button>
       <button class="menu-item logout" onclick="staffLogout()">
         <i class="fa-solid fa-right-from-bracket"></i> ออกจากระบบ
@@ -1186,6 +1192,25 @@ button:disabled {
         <div id="staffComplaintsList"></div>
       </section>
 
+      <!-- STAFF VIEW NEWS -->
+      <section class="page" id="staff-page-news-view">
+        <div class="page-heading" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+          <div>
+            <h2>ข่าวประชาสัมพันธ์ในระบบ</h2>
+            <p>ตรวจสอบรายการข่าวสารที่เผยแพร่ให้ประชาชนเห็นบนหน้าเว็บไซต์</p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="ghost-btn" onclick="loadNewsForStaff()">
+              <i class="fa-solid fa-rotate"></i> รีเฟรชข่าว
+            </button>
+            <button class="submit-btn" style="padding:9px 15px;font-size:12px" onclick="showStaffPage('news-manage', document.querySelector('#staffPortalPage .menu-item[data-staff-page=&quot;news-manage&quot;]'))">
+              <i class="fa-solid fa-plus"></i> ลงข่าวใหม่
+            </button>
+          </div>
+        </div>
+        <div id="staffNewsList"></div>
+      </section>
+
       <!-- STAFF NEWS -->
       <section class="page" id="staff-page-news-manage">
         <div class="page-heading">
@@ -1203,6 +1228,31 @@ button:disabled {
           </div>
           <button class="submit-btn" id="publishNewsBtn" onclick="publishNews()">
             <i class="fa-solid fa-paper-plane"></i> เผยแพร่ข่าวทันที
+          </button>
+        </div>
+      </section>
+
+      <!-- STAFF CHANGE PASSWORD -->
+      <section class="page" id="staff-page-password-manage">
+        <div class="page-heading">
+          <h2>เปลี่ยนรหัสผ่านบัญชีบุคลากร</h2>
+          <p>อัปเดตรหัสผ่านสำหรับบัญชี <strong id="passwordTargetUser">-</strong></p>
+        </div>
+        <div class="content-card" style="max-width:520px">
+          <div class="form-group">
+            <label>รหัสผ่านปัจจุบัน *</label>
+            <input id="currentPasswordInput" type="password" placeholder="กรอกรหัสผ่านปัจจุบัน">
+          </div>
+          <div class="form-group">
+            <label>รหัสผ่านใหม่ (อย่างน้อย 6 ตัวอักษร) *</label>
+            <input id="newPasswordInput" type="password" placeholder="กรอกรหัสผ่านใหม่">
+          </div>
+          <div class="form-group">
+            <label>ยืนยันรหัสผ่านใหม่อีกครั้ง *</label>
+            <input id="confirmPasswordInput" type="password" placeholder="กรอกรหัสผ่านใหม่อีกครั้ง">
+          </div>
+          <button class="submit-btn" id="changePasswordBtn" onclick="handleChangeStaffPassword()">
+            <i class="fa-solid fa-key"></i> บันทึกรหัสผ่านใหม่
           </button>
         </div>
       </section>
@@ -1525,9 +1575,95 @@ function staffLogout() {
 
 function showStaffPage(pageId, btnEl) {
   document.querySelectorAll('#staffPortalPage .page').forEach(p => p.classList.remove('active'));
-  document.getElementById('staff-page-' + pageId).classList.add('active');
+  const targetPage = document.getElementById('staff-page-' + pageId);
+  if (targetPage) targetPage.classList.add('active');
+
   document.querySelectorAll('#staffPortalPage .menu-item').forEach(m => m.classList.remove('active'));
-  if (btnEl) btnEl.classList.add('active');
+  if (btnEl) {
+    btnEl.classList.add('active');
+  } else {
+    const match = document.querySelector('#staffPortalPage .menu-item[data-staff-page="' + pageId + '"]');
+    if (match) match.classList.add('active');
+  }
+
+  if (pageId === 'complaints') loadStaffComplaints();
+  if (pageId === 'news-view') loadNewsForStaff();
+}
+
+async function loadNewsForStaff() {
+  const box = document.getElementById('staffNewsList');
+  if (!box) return;
+  box.innerHTML = '<div class="content-card">กำลังโหลดข่าวประชาสัมพันธ์...</div>';
+
+  try {
+    const res = await apiGet('getNews');
+    const list = (res && res.news) || [];
+    if (!list.length) {
+      box.innerHTML = '<div class="content-card" style="text-align:center;color:var(--muted)">ยังไม่มีข่าวประชาสัมพันธ์ในระบบ</div>';
+      return;
+    }
+
+    box.innerHTML = list.map(n => `
+      <div class="content-card">
+        <div class="ticket-top">
+          <span class="ticket-id">${escapeHtml(n.id || 'NEWS')}</span>
+          <span style="font-size:11px;color:var(--muted)">
+            <i class="fa-regular fa-calendar"></i> ${escapeHtml(n.date)} &bull; โดย ${escapeHtml(n.author)}
+          </span>
+        </div>
+        <h3>${escapeHtml(n.title)}</h3>
+        <p style="font-size:13px;line-height:1.85;color:var(--text);white-space:pre-line">${escapeHtml(n.content)}</p>
+      </div>
+    `).join('');
+  } catch (err) {
+    box.innerHTML = '<div class="content-card">ไม่สามารถโหลดข่าวประชาสัมพันธ์ได้</div>';
+  }
+}
+
+async function handleChangeStaffPassword() {
+  if (!currentStaff) return;
+  const currentPassword = document.getElementById('currentPasswordInput').value;
+  const newPassword = document.getElementById('newPasswordInput').value;
+  const confirmPassword = document.getElementById('confirmPasswordInput').value;
+
+  if (!currentPassword || !newPassword || !confirmPassword) {
+    return showToast('กรุณากรอกข้อมูลให้ครบทุกช่อง');
+  }
+  if (newPassword.length < 6) {
+    return showToast('รหัสผ่านใหม่ต้องมีอย่างน้อย 6 ตัวอักษร');
+  }
+  if (newPassword !== confirmPassword) {
+    return showToast('รหัสผ่านใหม่และยืนยันรหัสผ่านไม่ตรงกัน');
+  }
+
+  const btn = document.getElementById('changePasswordBtn');
+  btn.disabled = true;
+  btn.textContent = 'กำลังบันทึก...';
+
+  try {
+    const res = await apiPost('changeStaffPassword', {
+      payload: {
+        username: currentStaff.username,
+        currentPassword,
+        newPassword
+      }
+    });
+    btn.disabled = false;
+    btn.innerHTML = '<i class="fa-solid fa-key"></i> บันทึกรหัสผ่านใหม่';
+
+    if (!res || !res.success) {
+      return showToast(res && res.message ? res.message : 'เปลี่ยนรหัสผ่านไม่สำเร็จ');
+    }
+
+    document.getElementById('currentPasswordInput').value = '';
+    document.getElementById('newPasswordInput').value = '';
+    document.getElementById('confirmPasswordInput').value = '';
+    showToast(res.message || 'เปลี่ยนรหัสผ่านเรียบร้อยแล้ว');
+  } catch (err) {
+    btn.disabled = false;
+    btn.innerHTML = '<i class="fa-solid fa-key"></i> บันทึกรหัสผ่านใหม่';
+    showToast('ผิดพลาด: ' + err.message);
+  }
 }
 
 async function loadStaffComplaints() {
@@ -1673,6 +1809,7 @@ async function publishNews() {
     document.getElementById('newsTitleInput').value = '';
     document.getElementById('newsContentInput').value = '';
     showToast(res.message);
+    loadNewsForStaff();
   } catch (err) {
     btn.disabled = false;
     btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> เผยแพร่ข่าวทันที';
@@ -1764,8 +1901,11 @@ function restoreStaffUI(staff) {
   document.getElementById('staffHeaderName').textContent = staff.username;
   document.getElementById('staffHeaderRole').textContent = staff.role;
   document.getElementById('staffRoleBadge').textContent = staff.role + ' PORTAL';
+  const pwUserEl = document.getElementById('passwordTargetUser');
+  if (pwUserEl) pwUserEl.textContent = staff.username;
 
   loadStaffComplaints();
+  loadNewsForStaff();
 }
 
 window.addEventListener('DOMContentLoaded', () => {
