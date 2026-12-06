@@ -1971,40 +1971,6 @@ function renderStatusTimeline(status) {
   `;
 }
 
-// Enhance citizen complaint cards with 3-step timeline automatically
-const _origLoadCitizenData = loadCitizenData;
-loadCitizenData = async function() {
-  await _origLoadCitizenData();
-  if (!currentUser) return;
-
-  try {
-    const res = await apiGet('getMyComplaints', { phone: currentUser.phone });
-    const items = (res && res.success && Array.isArray(res.complaints)) ? res.complaints : [];
-    const listEl = document.getElementById('myComplaintsList');
-    if (!listEl || !items.length) return;
-
-    listEl.innerHTML = items.map(item => `
-      <div class="content-card">
-        <div class="ticket-top">
-          <div class="ticket-id-wrap">
-            <span class="ticket-id">${escapeHtml(item.ticketId)}</span>
-            <button type="button" class="copy-id-btn" onclick="copyTicketId('${escapeHtml(item.ticketId)}')">
-              <i class="fa-regular fa-copy"></i> คัดลอก
-            </button>
-          </div>
-          ${getStatusBadge(item.status)}
-        </div>
-        <div class="ticket-title">${escapeHtml(item.subject)}</div>
-        <div class="ticket-meta">
-          ประเภท: ${escapeHtml(item.category)} &bull; สถานที่: ${escapeHtml(item.location)}<br>
-          วันที่แจ้ง: ${escapeHtml(item.date)}
-        </div>
-        ${renderStatusTimeline(item.status)}
-        ${item.note ? `<div class="staff-note-box"><strong>ข้อความจากเจ้าหน้าที่:</strong> ${escapeHtml(item.note)}</div>` : ''}
-      </div>
-    `).join('');
-  } catch (_) {}
-};
 
 /* ==================== 2. PUBLIC LATEST NEWS ON HOME PAGE ==================== */
 async function loadHomeLatestNews() {
