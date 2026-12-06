@@ -1517,10 +1517,12 @@ async function loadCitizenData() {
       listEl.innerHTML = '<div class="content-card">ไม่สามารถโหลดข้อมูลได้</div>';
       return;
     }
-    const items = res.complaints || [];
+    const items = Array.isArray(res.complaints) ? res.complaints : [];
     document.getElementById('totalCount').textContent = items.length;
     document.getElementById('doneCount').textContent = items.filter(i => i.status === 'เสร็จสิ้น').length;
-    document.getElementById('pendingCount').textContent = items.filter(i => i.status === 'รอตรวจสอบ' || i.status === 'กำลังดำเนินการ').length;
+    document.getElementById('pendingCount').textContent = items.filter(
+      i => i.status === 'รอตรวจสอบ' || i.status === 'กำลังดำเนินการ'
+    ).length;
 
     if (!items.length) {
       listEl.innerHTML = '<div class="content-card" style="text-align:center;color:var(--muted)">ยังไม่มีประวัติการแจ้งคำร้อง</div>';
@@ -1543,6 +1545,7 @@ async function loadCitizenData() {
           ประเภท: ${escapeHtml(item.category)} &bull; สถานที่: ${escapeHtml(item.location)}<br>
           วันที่แจ้ง: ${escapeHtml(item.date)}
         </div>
+        ${typeof renderStatusTimeline === 'function' ? renderStatusTimeline(item.status) : ''}
         ${item.note ? `<div class="staff-note-box"><strong>ข้อความจากเจ้าหน้าที่:</strong> ${escapeHtml(item.note)}</div>` : ''}
       </div>
     `).join('');
@@ -1550,7 +1553,6 @@ async function loadCitizenData() {
     listEl.innerHTML = '<div class="content-card">ไม่สามารถโหลดข้อมูลได้</div>';
   }
 }
-
 async function submitNewComplaint() {
   if (!currentUser) return;
   const subject = document.getElementById('compSubject').value.trim();
