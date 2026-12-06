@@ -1063,6 +1063,16 @@ button:disabled {
             <p>ข้อมูลช่องทางการติดต่อและแนวทางการให้บริการประชาชน</p>
           </button>
         </div>
+
+        <div style="display:flex;align-items:center;justify-content:space-between;margin:26px 0 14px">
+          <div class="section-title" style="margin:0">คำร้องล่าสุดของคุณ</div>
+            <button class="ghost-btn" onclick="showPage('tracking')">ดูทั้งหมด →</button>
+          </div>
+          <div id="dashboardRecentComplaints">
+            <div class="content-card" style="text-align:center;color:var(--muted);font-size:13px">
+              กำลังโหลดรายการล่าสุด...
+          </div>
+        </div>
       </section>
 
       <!-- COMPLAINT FORM -->
@@ -1442,6 +1452,31 @@ async function loadCitizenData() {
     document.getElementById('pendingCount').textContent = items.filter(
       i => i.status === 'รอตรวจสอบ' || i.status === 'กำลังดำเนินการ'
     ).length;
+
+    const recentBox = document.getElementById('dashboardRecentComplaints');
+    if (recentBox) {
+      const recentItems = items.slice(0, 3);
+      if (!recentItems.length) {
+        recentBox.innerHTML = `
+          <div class="content-card" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px">
+            <span style="color:var(--muted);font-size:13px">คุณยังไม่มีรายการแจ้งปัญหาในระบบ</span>
+            <button class="submit-btn" style="padding:10px 18px;font-size:12px" onclick="showPage('complaint')">
+              <i class="fa-solid fa-plus"></i> แจ้งปัญหาแรกของคุณ
+            </button>
+          </div>`;
+      } else {
+        recentBox.innerHTML = recentItems.map(item => `
+          <div class="content-card" style="padding:16px 20px;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+            <div>
+              <div style="font-size:12px;font-weight:800;color:var(--primary)">${escapeHtml(item.ticketId)} &bull; ${escapeHtml(item.category)}</div>
+              <div style="font-size:14px;font-weight:700;color:var(--primary-dark);margin-top:2px">${escapeHtml(item.subject)}</div>
+              <div style="font-size:11px;color:var(--muted);margin-top:2px">สถานที่: ${escapeHtml(item.location)} &bull; วันที่แจ้ง: ${escapeHtml(item.date)}</div>
+            </div>
+            ${getStatusBadge(item.status)}
+          </div>
+        `).join('');
+      }
+    }
 
     if (!items.length) {
       listEl.innerHTML = '<div class="content-card" style="text-align:center;color:var(--muted)">ยังไม่มีประวัติการแจ้งคำร้อง</div>';
